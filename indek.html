@@ -1,0 +1,2870 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="emerald">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0A3628">
+<title>ADM-HAUL 2027 | Sistem Informasi & Keuangan Haul Akbar</title>
+<style>
+  /* ==================== TEMA 1: ROYAL EMERALD & GOLD (DEFAULT) ==================== */
+  :root, [data-theme="emerald"] {
+    --bg-main: #F7F6F2;
+    --bg-card: #FFFFFF;
+    --bg-soft: #EFECE4;
+    --primary-dark: #07291E;
+    --primary-mid: #0E4735;
+    --primary-light: #18644C;
+    --accent-gold: #C59B38;
+    --accent-gold-bright: #E4BD5B;
+    --accent-gold-soft: #F9F1DC;
+    --emerald: #0F6E4A;
+    --emerald-bg: #E6F5EF;
+    --crimson: #B42318;
+    --crimson-bg: #FEF3F2;
+    --amber: #B54708;
+    --amber-bg: #FFFAEB;
+    --blue: #175CD3;
+    --blue-bg: #EFF8FF;
+    --text-main: #18221E;
+    --text-muted: #5C6B64;
+    --border-color: #DFD9CA;
+    --hero-gradient: linear-gradient(135deg, #07291E 0%, #0E4735 58%, #165E47 100%);
+    --sidebar-gradient: linear-gradient(180deg, #07291E 0%, #0D3F2F 100%);
+    --shadow-sm: 0 2px 8px rgba(7, 41, 30, 0.05);
+    --shadow-md: 0 8px 24px rgba(7, 41, 30, 0.09);
+  }
+
+  /* ==================== TEMA 2: WARM PARCHMENT & ROYAL BRONZE ==================== */
+  [data-theme="bronze"] {
+    --bg-main: #FAF7F2;
+    --bg-card: #FFFFFF;
+    --bg-soft: #F2EBE0;
+    --primary-dark: #281508;
+    --primary-mid: #4A2810;
+    --primary-light: #6E3E1B;
+    --accent-gold: #C28E2C;
+    --accent-gold-bright: #E5B44C;
+    --accent-gold-soft: #F8EBD0;
+    --emerald: #176B45;
+    --emerald-bg: #E6F6EE;
+    --crimson: #B82E2E;
+    --crimson-bg: #FDECEC;
+    --amber: #B45309;
+    --amber-bg: #FEF3C7;
+    --blue: #1D4ED8;
+    --blue-bg: #EFF6FF;
+    --text-main: #23150B;
+    --text-muted: #6E5B4B;
+    --border-color: #E2D5C1;
+    --hero-gradient: linear-gradient(135deg, #281508 0%, #4A2810 60%, #6B3C1A 100%);
+    --sidebar-gradient: linear-gradient(180deg, #281508 0%, #44240E 100%);
+    --shadow-sm: 0 2px 8px rgba(40, 21, 8, 0.05);
+    --shadow-md: 0 8px 24px rgba(40, 21, 8, 0.10);
+  }
+
+  :root {
+    --radius-sm: 8px;
+    --radius-md: 14px;
+    --radius-lg: 18px;
+    --sidebar-w: 268px;
+    --bottom-nav-h: 64px;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    width: 100%;
+    min-height: 100%;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    font-size: 14px;
+    line-height: 1.5;
+    overflow-x: hidden;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  .app-shell { display: flex; min-height: 100vh; width: 100%; }
+
+  .sidebar {
+    width: var(--sidebar-w);
+    background: var(--sidebar-gradient);
+    color: #F9F6EE;
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0; left: 0; bottom: 0;
+    z-index: 100;
+    box-shadow: 4px 0 20px rgba(0, 0, 0, 0.14);
+    border-right: 1px solid rgba(228, 189, 91, 0.2);
+  }
+
+  .sidebar-brand {
+    padding: 22px 18px;
+    border-bottom: 1px solid rgba(228, 189, 91, 0.22);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .brand-badge {
+    width: 44px; height: 44px; border-radius: 12px;
+    background: linear-gradient(135deg, var(--accent-gold-bright), var(--accent-gold));
+    color: var(--primary-dark); font-weight: 900; font-size: 13px;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25); text-align: center; line-height: 1.1;
+  }
+
+  .brand-text h1 { font-size: 16px; font-weight: 800; letter-spacing: 0.4px; color: var(--accent-gold-bright); }
+  .brand-text p { font-size: 11px; color: rgba(255, 255, 255, 0.78); margin-top: 2px; }
+
+  .nav-group-label {
+    font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.8px;
+    color: var(--accent-gold-bright); opacity: 0.85; padding: 12px 14px 4px; font-weight: 700;
+  }
+
+  .sidebar-nav { flex: 1; padding: 10px 12px; overflow-y: auto; display: flex; flex-direction: column; gap: 4px; }
+
+  .nav-item {
+    display: flex; align-items: center; gap: 11px; padding: 11px 14px; border-radius: 10px;
+    color: rgba(255, 255, 255, 0.86); text-decoration: none; font-weight: 600; font-size: 13.5px;
+    cursor: pointer; border: none; background: transparent; width: 100%; text-align: left;
+    transition: all 0.18s ease;
+  }
+  .nav-item:hover { background: rgba(255, 255, 255, 0.09); color: #FFFFFF; }
+  .nav-item.active {
+    background: linear-gradient(90deg, var(--accent-gold), #A97F22);
+    color: #FFFFFF; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  }
+  .nav-item svg { width: 18px; height: 18px; flex-shrink: 0; }
+
+  .sidebar-user {
+    padding: 14px 16px;
+    border-top: 1px solid rgba(228, 189, 91, 0.22);
+    background: rgba(0, 0, 0, 0.22);
+  }
+
+  .main-wrapper {
+    flex: 1; margin-left: var(--sidebar-w); display: flex; flex-direction: column;
+    min-width: 0; width: calc(100% - var(--sidebar-w));
+  }
+
+  .topbar {
+    background: var(--bg-card); border-bottom: 1px solid var(--border-color);
+    padding: 12px 24px; display: flex; align-items: center; justify-content: space-between;
+    gap: 12px; position: sticky; top: 0; z-index: 90; box-shadow: var(--shadow-sm);
+  }
+
+  .topbar-title h2 { font-size: 17px; font-weight: 800; color: var(--primary-dark); }
+  .topbar-title span { font-size: 12px; color: var(--text-muted); display: block; }
+
+  .topbar-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+  .sync-pill {
+    display: inline-flex; align-items: center; gap: 6px; background: var(--bg-soft);
+    border: 1px solid var(--border-color); padding: 6px 11px; border-radius: 999px;
+    font-size: 11.5px; font-weight: 700; color: var(--text-muted); cursor: pointer;
+  }
+  .sync-dot { width: 8px; height: 8px; border-radius: 50%; background: #9CA3AF; }
+  .sync-dot.online { background: #16A34A; box-shadow: 0 0 6px #16A34A; }
+  .sync-dot.syncing { background: #F59E0B; }
+
+  .theme-toggle-btn {
+    display: inline-flex; align-items: center; gap: 6px; background: var(--bg-soft);
+    border: 1px solid var(--border-color); color: var(--primary-dark); padding: 6px 12px;
+    border-radius: 999px; font-size: 12px; font-weight: 700; cursor: pointer; transition: all 0.15s;
+  }
+  .theme-toggle-btn:hover { border-color: var(--accent-gold); background: var(--accent-gold-soft); }
+
+  .user-pill {
+    display: flex; align-items: center; gap: 8px; background: var(--primary-dark);
+    border: 1px solid var(--accent-gold); padding: 6px 13px; border-radius: 999px;
+    cursor: pointer; font-size: 12px; font-weight: 700; color: #FFFFFF;
+  }
+  .user-pill .role-tag {
+    background: var(--accent-gold-bright); color: var(--primary-dark);
+    padding: 2px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 800;
+  }
+
+  .content-area { padding: 22px 24px 50px; max-width: 1260px; width: 100%; margin: 0 auto; }
+  .tab-section { display: none; animation: fadeIn 0.22s ease; }
+  .tab-section.active { display: block; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-banner {
+    background: var(--hero-gradient); color: #FFFFFF; border-radius: var(--radius-lg);
+    padding: 24px; margin-bottom: 20px; border: 1.5px solid var(--accent-gold);
+    box-shadow: var(--shadow-md); display: flex; justify-content: space-between;
+    align-items: center; gap: 18px; flex-wrap: wrap; position: relative; overflow: hidden;
+  }
+  .hero-info { max-width: 740px; }
+  .hero-info .event-badge {
+    display: inline-block; background: rgba(228, 189, 91, 0.18);
+    border: 1px solid var(--accent-gold-bright); color: var(--accent-gold-bright);
+    font-size: 11px; font-weight: 800; letter-spacing: 0.5px; padding: 4px 12px;
+    border-radius: 999px; margin-bottom: 10px;
+  }
+  .hero-info h3 { font-size: 18px; font-weight: 800; line-height: 1.38; color: #FFFFFF; }
+  .hero-info p { font-size: 13px; color: rgba(255, 255, 255, 0.85); margin-top: 6px; }
+  .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+  .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 14px; margin-bottom: 20px; }
+  .stat-card {
+    background: var(--bg-card); border: 1px solid var(--border-color);
+    border-radius: var(--radius-md); padding: 16px 18px; box-shadow: var(--shadow-sm);
+    position: relative; overflow: hidden;
+  }
+  .stat-card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--accent-gold); }
+  .stat-card.carryover::before { background: var(--blue); }
+  .stat-card.income::before { background: var(--emerald); }
+  .stat-card.expense::before { background: var(--crimson); }
+  .stat-card.balance::before { background: var(--primary-mid); }
+  .stat-card.pending::before { background: var(--amber); }
+
+  .stat-label { font-size: 12px; font-weight: 700; color: var(--text-muted); margin-bottom: 6px; }
+  .stat-value { font-size: 20px; font-weight: 800; color: var(--text-main); }
+  .stat-card.carryover .stat-value { color: var(--blue); }
+  .stat-card.income .stat-value { color: var(--emerald); }
+  .stat-card.expense .stat-value { color: var(--crimson); }
+  .stat-sub { font-size: 11.5px; color: var(--text-muted); margin-top: 4px; }
+
+  .card {
+    background: var(--bg-card); border: 1px solid var(--border-color);
+    border-radius: var(--radius-md); padding: 20px; box-shadow: var(--shadow-sm); margin-bottom: 18px;
+  }
+  .card-header {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; margin-bottom: 16px; padding-bottom: 12px;
+    border-bottom: 1px solid var(--bg-soft); flex-wrap: wrap;
+  }
+  .card-title { font-size: 16px; font-weight: 800; color: var(--primary-dark); display: flex; align-items: center; gap: 8px; }
+
+  .rekening-box {
+    background: linear-gradient(135deg, var(--bg-card) 0%, var(--accent-gold-soft) 100%);
+    border: 1.5px solid var(--accent-gold); border-radius: var(--radius-md); padding: 18px; margin-bottom: 18px;
+  }
+  .rekening-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-top: 12px; }
+  .rek-item {
+    background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px;
+    padding: 14px 16px; display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; box-shadow: var(--shadow-sm);
+  }
+  .rek-badge { display: inline-block; font-size: 10.5px; font-weight: 800; padding: 3px 9px; border-radius: 6px; margin-bottom: 5px; }
+  .rek-badge.dana { background: #E0F2FE; color: #0369A1; }
+  .rek-badge.bri { background: #DBEAFE; color: #1E3A8A; }
+  .rek-number { font-size: 17px; font-weight: 800; color: var(--primary-dark); letter-spacing: 0.4px; }
+  .rek-owner { font-size: 12px; color: var(--text-muted); font-weight: 600; }
+
+  .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .form-group { display: flex; flex-direction: column; gap: 5px; }
+  .form-group.full { grid-column: 1 / -1; }
+  label { font-size: 12.5px; font-weight: 700; color: var(--primary-dark); }
+
+  input, select, textarea {
+    width: 100%; padding: 10px 13px; border: 1.5px solid var(--border-color);
+    border-radius: 10px; font-size: 14px; font-family: inherit;
+    color: var(--text-main); background: var(--bg-card); transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  input:focus, select:focus, textarea:focus {
+    outline: none; border-color: var(--accent-gold); box-shadow: 0 0 0 3px rgba(197, 155, 56, 0.18);
+  }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+    padding: 10px 16px; border-radius: 10px; font-size: 13.5px; font-weight: 700;
+    cursor: pointer; border: none; transition: all 0.15s ease; text-decoration: none;
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+  .btn-primary { background: linear-gradient(135deg, var(--primary-mid), var(--primary-dark)); color: #FFFFFF; }
+  .btn-gold { background: linear-gradient(135deg, var(--accent-gold-bright), var(--accent-gold)); color: var(--primary-dark); }
+  .btn-emerald { background: var(--emerald); color: #FFFFFF; }
+  .btn-wa { background: #16A34A; color: #FFFFFF; }
+  .btn-wa:hover { background: #15803D; }
+  .btn-crimson { background: var(--crimson); color: #FFFFFF; }
+  .btn-outline { background: var(--bg-card); border: 1.5px solid var(--border-color); color: var(--primary-dark); }
+  .btn-outline:hover { border-color: var(--accent-gold); }
+  .btn-sm { padding: 6px 11px; font-size: 12px; border-radius: 8px; }
+
+  .toolbar { display: flex; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+  .toolbar input { flex: 2; min-width: 200px; }
+  .toolbar select { flex: 1; min-width: 160px; }
+
+  .table-wrap { width: 100%; overflow-x: auto; border-radius: 12px; border: 1px solid var(--border-color); }
+  table { width: 100%; border-collapse: collapse; background: var(--bg-card); min-width: 640px; }
+  th {
+    background: var(--bg-soft); color: var(--primary-dark); font-weight: 800; font-size: 11.5px;
+    text-transform: uppercase; letter-spacing: 0.5px; padding: 12px 14px; text-align: left;
+    border-bottom: 1.5px solid var(--border-color);
+  }
+  td { padding: 12px 14px; border-bottom: 1px solid var(--bg-soft); font-size: 13px; vertical-align: middle; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: var(--bg-main); }
+
+  .badge {
+    display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px;
+    border-radius: 999px; font-size: 11px; font-weight: 700; white-space: nowrap;
+  }
+  .badge-verified { background: var(--emerald-bg); color: var(--emerald); }
+  .badge-pending { background: var(--amber-bg); color: var(--amber); }
+  .badge-method { background: var(--bg-soft); color: var(--primary-mid); }
+  .badge-cat { background: var(--accent-gold-soft); color: var(--primary-dark); border: 1px solid var(--border-color); }
+  .badge-week-active { background: #DBEAFE; color: #1E40AF; border: 1px solid #93C5FD; }
+
+  .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-bottom: 22px; }
+  .gallery-card {
+    background: var(--bg-card); border: 1.5px solid var(--border-color); border-radius: var(--radius-md);
+    overflow: hidden; display: flex; flex-direction: column; justify-content: space-between;
+    box-shadow: var(--shadow-sm); transition: transform 0.15s, border-color 0.15s;
+  }
+  .gallery-card:hover { border-color: var(--accent-gold); transform: translateY(-2px); }
+  .gallery-img-wrap { width: 100%; height: 220px; background: var(--bg-soft); position: relative; overflow: hidden; cursor: pointer; }
+  .gallery-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.25s ease; }
+  .gallery-card:hover .gallery-img-wrap img { transform: scale(1.03); }
+  .gallery-body { padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+
+  .url-assets-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
+  .url-asset-card {
+    background: var(--bg-card); border: 1.5px solid var(--border-color); border-radius: var(--radius-md);
+    padding: 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; box-shadow: var(--shadow-sm);
+  }
+  .url-icon-box {
+    width: 44px; height: 44px; border-radius: 11px; background: var(--accent-gold-soft);
+    color: var(--primary-dark); display: flex; align-items: center; justify-content: center; border: 1px solid var(--accent-gold);
+  }
+  .url-link-preview {
+    font-size: 12px; color: var(--blue); background: var(--bg-soft); padding: 7px 10px;
+    border-radius: 8px; word-break: break-all; font-family: monospace;
+  }
+
+  .wa-confirm-panel { background: var(--emerald-bg); border: 1.5px solid var(--emerald); border-radius: 12px; padding: 16px; margin-top: 16px; }
+  .wa-btn-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-top: 12px; }
+  .wa-target-card {
+    background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 10px;
+    padding: 12px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
+  }
+  .wa-target-card.sent { border-color: #16A34A; background: #F0FDF4; }
+
+  .cat-bar-item { margin-bottom: 12px; }
+  .cat-bar-top { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 700; margin-bottom: 4px; }
+  .cat-bar-track { height: 8px; background: var(--bg-soft); border-radius: 999px; overflow: hidden; }
+  .cat-bar-fill { height: 100%; background: linear-gradient(90deg, var(--accent-gold), var(--primary-mid)); border-radius: 999px; }
+
+  .log-item { display: flex; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--bg-soft); align-items: flex-start; }
+  .log-item:last-child { border-bottom: none; }
+  .log-dot { width: 10px; height: 10px; border-radius: 50%; margin-top: 5px; flex-shrink: 0; background: var(--accent-gold); }
+  .log-dot.create { background: var(--emerald); }
+  .log-dot.verify { background: var(--blue); }
+  .log-dot.delete { background: var(--crimson); }
+
+  .modal-backdrop {
+    display: none; position: fixed; inset: 0; background: rgba(10, 20, 15, 0.72);
+    backdrop-filter: blur(3px); z-index: 1000; align-items: center; justify-content: center; padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-box {
+    background: var(--bg-card); border-radius: 16px; max-width: 440px; width: 100%;
+    padding: 22px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    border: 1.5px solid var(--accent-gold); animation: fadeIn 0.2s ease;
+  }
+
+  .lockout-box {
+    background: var(--crimson-bg); border: 1px solid var(--crimson); color: var(--crimson);
+    border-radius: 10px; padding: 10px 12px; font-size: 12px; font-weight: 700; margin-bottom: 12px;
+  }
+
+  .security-note {
+    background: var(--bg-soft); border: 1px solid var(--border-color); color: var(--text-muted);
+    border-radius: 10px; padding: 10px 12px; font-size: 11.5px; margin-top: 12px;
+  }
+
+  .toast {
+    position: fixed; bottom: 80px; left: 50%; transform: translateX(-50%) translateY(20px);
+    background: var(--primary-dark); color: #FFFFFF; padding: 10px 18px; border-radius: 999px;
+    font-size: 13px; font-weight: 700; border: 1px solid var(--accent-gold-bright);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25); opacity: 0; pointer-events: none;
+    transition: all 0.25s ease; z-index: 2500; white-space: nowrap;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  .access-banner {
+    background: var(--amber-bg); border: 1px solid #F59E0B; color: var(--amber);
+    padding: 10px 14px; border-radius: 10px; font-size: 12.5px; font-weight: 600; margin-bottom: 16px;
+  }
+
+  .bottom-nav {
+    display: none; position: fixed; bottom: 0; left: 0; right: 0; height: var(--bottom-nav-h);
+    background: var(--primary-dark); border-top: 1.5px solid var(--accent-gold);
+    z-index: 150; padding-bottom: env(safe-area-inset-bottom);
+    justify-content: space-around; align-items: center;
+  }
+
+  .bnav-btn {
+    flex: 1; height: 100%; background: transparent; border: none;
+    color: rgba(255, 255, 255, 0.72); display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 3px; font-size: 10px; font-weight: 700; cursor: pointer;
+  }
+  .bnav-btn.active { color: var(--accent-gold-bright); background: rgba(228, 189, 91, 0.12); }
+  .bnav-btn svg { width: 19px; height: 19px; }
+
+  @media (max-width: 860px) {
+    .sidebar { display: none; }
+    .main-wrapper { margin-left: 0; width: 100%; }
+    .topbar { padding: 10px 14px; }
+    .topbar-title h2 { font-size: 15px; }
+    .content-area { padding: 14px 14px calc(var(--bottom-nav-h) + 24px) 14px; }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .stat-value { font-size: 16px; }
+    .form-grid { grid-template-columns: 1fr; }
+    .bottom-nav { display: flex; }
+    .hero-banner { padding: 18px; }
+    .hero-info h3 { font-size: 15.5px; }
+  }
+
+  @media print {
+    body { background: #FFFFFF !important; color: #000000 !important; font-size: 11pt; }
+    .sidebar, .topbar, .bottom-nav, .no-print, .hero-actions, .toolbar, .btn { display: none !important; }
+    .main-wrapper { margin-left: 0 !important; width: 100% !important; }
+    .content-area { padding: 0 !important; max-width: 100% !important; }
+    .tab-section { display: none !important; }
+    #tab-laporan { display: block !important; }
+    .card { border: none !important; box-shadow: none !important; padding: 0 !important; }
+    .table-wrap { border: 1px solid #000 !important; overflow: visible !important; }
+    table { min-width: 100% !important; }
+    th, td { border: 1px solid #333 !important; padding: 6px 8px !important; color: #000 !important; }
+    .print-only { display: block !important; }
+  }
+  .print-only { display: none; }
+</style>
+</head>
+<body>
+
+<!-- ==================== MODAL PREVIEW GAMBAR ==================== -->
+<div class="modal-backdrop" id="imagePreviewModal" onclick="if(event.target===this) closeImageModal()">
+  <div class="modal-box" style="max-width:680px; padding:16px;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <strong id="previewImgTitle" style="color:var(--primary-dark);">Pratinjau Gambar</strong>
+      <button type="button" class="btn btn-crimson btn-sm" onclick="closeImageModal()">Tutup</button>
+    </div>
+    <img id="previewImgTag" src="" alt="Preview" style="width:100%; max-height:72vh; object-fit:contain; border-radius:10px; background:var(--bg-soft);">
+    <div style="margin-top:10px; display:flex; gap:8px; justify-content:flex-end;">
+      <a id="previewImgDriveLink" href="#" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Buka Asli di Google Drive</a>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MODAL LOGIN PANITIA (TANPA EKSPOSUR PIN) ==================== -->
+<div class="modal-backdrop" id="loginModal">
+  <div class="modal-box">
+    <div style="text-align:center; margin-bottom:14px; padding-bottom:12px; border-bottom:1px solid var(--border-color);">
+      <div style="width:48px; height:48px; margin:0 auto 8px; border-radius:12px; background:var(--hero-gradient); color:var(--accent-gold-bright); font-weight:900; font-size:13px; display:flex; align-items:center; justify-content:center; border:1.5px solid var(--accent-gold);">HAUL<br>2027</div>
+      <h3 style="font-size:17px; font-weight:800; color:var(--primary-dark);">Login Pengurus & Panitia</h3>
+      <p style="font-size:12px; color:var(--text-muted);">Masukkan PIN akses panitia (4–8 karakter) sesuai peran Anda</p>
+    </div>
+
+    <div id="loginLockoutBox" class="lockout-box" style="display:none;"></div>
+
+    <form id="formPinLogin" onsubmit="handleCodeLogin(event)">
+      <div class="form-group" style="margin-bottom:10px;">
+        <label>PIN Akses Panitia (4–8 Karakter)</label>
+        <input type="password" id="loginAccessCode" minlength="4" maxlength="8" placeholder="Masukkan PIN 4–8 karakter" autocomplete="off" required>
+      </div>
+      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:14px;">
+        <label style="display:flex; align-items:center; gap:6px; font-weight:600; font-size:12px; cursor:pointer;">
+          <input type="checkbox" style="width:auto;" onchange="document.getElementById('loginAccessCode').type = this.checked ? 'text' : 'password'">
+          Tampilkan PIN
+        </label>
+        <button type="button" style="background:none; border:none; color:var(--text-muted); font-size:12px; cursor:pointer; text-decoration:underline;" onclick="closeLoginModal()">Batal / Mode Umum</button>
+      </div>
+      <button type="submit" class="btn btn-primary" id="btnSubmitLogin" style="width:100%;">Masuk ke Panel Panitia</button>
+    </form>
+
+    <div class="security-note">
+      <strong>Proteksi Keamanan Berlapis:</strong> Salah PIN maksimal <strong>5 kali</strong> akan mengunci login selama <strong>5 menit</strong>. PIN tidak ditampilkan di halaman publik dan tersimpan dalam bentuk hash kriptografi.
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MAIN APPLICATION SHELL ==================== -->
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-badge">HAUL<br>2027</div>
+      <div class="brand-text">
+        <h1>ADM-HAUL 2027</h1>
+        <p>Musholla Darul Muttaqien II</p>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav" id="sidebarNav">
+      <div class="nav-group-label">Menu Umum (Jamaah & Publik)</div>
+      <button class="nav-item active" data-tab="donasi-tamu" data-roles="admin,bendahara,ketua,anggota,tamu" onclick="switchTab('donasi-tamu')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        Beri Donasi & Konfirmasi
+      </button>
+      <button class="nav-item" data-tab="daftar-donatur" data-roles="admin,bendahara,ketua,anggota,tamu" onclick="switchTab('daftar-donatur')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        Daftar Donatur Publik
+      </button>
+      <button class="nav-item" data-tab="aset" data-roles="admin,bendahara,ketua,anggota,tamu" onclick="switchTab('aset')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        Galeri Undangan & Jadwal
+      </button>
+
+      <div class="nav-group-label" id="panitiaNavLabel" style="display:none;">Menu Internal Panitia</div>
+      <button class="nav-item" data-tab="dashboard" data-roles="admin,bendahara,ketua,anggota" onclick="switchTab('dashboard')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+        Dashboard Keuangan
+      </button>
+      <button class="nav-item" data-tab="penerimaan" data-roles="admin,bendahara,ketua,anggota" onclick="switchTab('penerimaan')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        Verifikasi Kas & Penerimaan
+      </button>
+      <button class="nav-item" data-tab="pengeluaran" data-roles="admin,bendahara,ketua,anggota" onclick="switchTab('pengeluaran')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg>
+        Pengeluaran Anggaran
+      </button>
+      <button class="nav-item" data-tab="laporan" data-roles="admin,bendahara,ketua,anggota" onclick="switchTab('laporan')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        Laporan Mingguan & Cetak
+      </button>
+      <button class="nav-item" data-tab="log" data-roles="admin,bendahara,ketua,anggota" onclick="switchTab('log')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        Keamanan, Sheet & Pengaturan
+      </button>
+    </nav>
+
+    <div class="sidebar-user">
+      <div style="font-size:11px; color:rgba(255,255,255,0.7); margin-bottom:4px;">Mode Akses Saat Ini:</div>
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:6px;">
+        <div>
+          <div id="sbUserName" style="font-weight:800; font-size:13px; color:#FFF;">Jamaah / Umum</div>
+          <div id="sbUserRole" style="font-size:11px; color:var(--accent-gold-bright);">Akses Publik</div>
+        </div>
+        <button class="btn btn-gold btn-sm" id="sbAuthBtn" onclick="handleAuthButtonClick()">Login Panitia</button>
+      </div>
+    </div>
+  </aside>
+
+  <div class="main-wrapper">
+    <header class="topbar">
+      <div class="topbar-title">
+        <h2 id="pageTitle">Portal Donasi Haul Akbar 2027</h2>
+        <span>Ahad, 10 Januari 2027 / 02 Sya'ban 1448 H • Desa Tanjung Atap</span>
+      </div>
+      <div class="topbar-controls">
+        <button type="button" class="sync-pill" onclick="syncFromGoogleSheets(true)" title="Klik untuk sinkronisasi ulang dari Google Sheets">
+          <span class="sync-dot" id="syncDot"></span>
+          <span id="syncText">Lokal</span>
+        </button>
+        <button type="button" class="theme-toggle-btn" onclick="toggleTheme()" title="Ganti nuansa warna tampilan">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+          <span id="themeLabel">Tema: Emerald Gold</span>
+        </button>
+        <div class="user-pill" onclick="handleAuthButtonClick()">
+          <span id="topUserName">Mode Umum</span>
+          <span class="role-tag" id="topUserRole">Login Panitia</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="content-area">
+
+      <!-- ==================== TAB UMUM 1: BERI DONASI & KONFIRMASI ==================== -->
+      <section id="tab-donasi-tamu" class="tab-section active">
+        <div class="hero-banner">
+          <div class="hero-info">
+            <span class="event-badge">HAUL AKBAR KE-427 & KE-29 • TERBUKA UNTUK UMUM</span>
+            <h3>Al Arifbillah As-Sayyid Umar Baginda Sari & Al Arifbillah As-Syeikh KH. Bahri bin Pandak Tauhid</h3>
+            <p>Halaman Musholla Darul Muttaqien II / KH. Bahri Bin Pandak, Desa Tanjung Atap, Kec. Tanjung Batu, Kab. Ogan Ilir</p>
+          </div>
+          <div style="background:rgba(255,255,255,0.1); border:1px solid var(--accent-gold-bright); padding:12px 16px; border-radius:14px; text-align:right; min-width:200px;">
+            <div style="font-size:11px; color:var(--accent-gold-bright); font-weight:700;">Total Dana Sah Terhimpun</div>
+            <div style="font-size:20px; font-weight:800; color:#FFF; margin:2px 0;" id="guestPublicTotal">Rp 0</div>
+            <button type="button" class="btn btn-gold btn-sm" style="width:100%; margin-top:4px;" onclick="switchTab('daftar-donatur')">Lihat Daftar Donatur</button>
+          </div>
+        </div>
+
+        <div class="rekening-box">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <div>
+              <strong style="color:var(--primary-dark); font-size:15px;">Langkah 1: Salurkan Infaq / Donasi ke Rekening Resmi Bendahara</strong>
+              <div style="font-size:12.5px; color:var(--text-muted); margin-top:2px;">
+                Silakan salin nomor DANA atau Rekening BRI Bendahara Panitia (Ibu Asmidah) di bawah ini.
+              </div>
+            </div>
+            <button type="button" class="btn btn-emerald btn-sm" onclick="shareInfoDonasiWA()">Bagikan Info Donasi ke WA</button>
+          </div>
+
+          <div class="rekening-grid">
+            <div class="rek-item">
+              <div>
+                <span class="rek-badge dana">AKUN DANA BENDAHARA (UTAMA)</span>
+                <div class="rek-number">0812-8572-7242</div>
+                <div class="rek-owner">A.n. Ibu Asmidah (Bendahara Panitia)</div>
+              </div>
+              <button type="button" class="btn btn-gold btn-sm" onclick="copyText('081285727242', 'Nomor DANA Bendahara (0812-8572-7242)')">Salin No. DANA</button>
+            </div>
+            <div class="rek-item">
+              <div>
+                <span class="rek-badge bri">REKENING BANK BRI</span>
+                <div class="rek-number">5645-0101-6618-533</div>
+                <div class="rek-owner">A.n. Asmidah • CP: 0812-8572-7242</div>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm" onclick="copyText('564501016618533', 'No. Rek BRI (564501016618533)')">Salin No. BRI</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Langkah 2: Isi Data Donasi & Kirim Konfirmasi WhatsApp</div>
+          </div>
+          <form id="formGuestDonation" onsubmit="handleGuestDonationSubmit(event)">
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Nama Donatur (Boleh "Hamba Allah") *</label>
+                <input type="text" id="guestDonorName" placeholder="Contoh: H. Ahmad / Hamba Allah" required>
+              </div>
+              <div class="form-group">
+                <label>Alamat / Asal Daerah *</label>
+                <input type="text" id="guestDonorOrigin" placeholder="Contoh: Desa Tanjung Atap / Palembang" required>
+              </div>
+              <div class="form-group">
+                <label>Nominal Transfer (Rp) *</label>
+                <input type="number" id="guestDonorAmount" min="1000" step="500" placeholder="Contoh: 200000" required>
+              </div>
+              <div class="form-group">
+                <label>Metode & Nama Pengirim *</label>
+                <input type="text" id="guestDonorRef" placeholder="Contoh: Transfer DANA a.n. Budi (0813xxxx)" required>
+              </div>
+              <div class="form-group full">
+                <label>Doa / Niat / Keterangan Tambahan (Opsional)</label>
+                <input type="text" id="guestDonorNote" placeholder="Contoh: Mohon kirimkan doa untuk almarhum orang tua kami...">
+              </div>
+            </div>
+            <div style="margin-top:16px; display:flex; gap:10px; flex-wrap:wrap;">
+              <button type="submit" class="btn btn-emerald">Catat Donasi & Siapkan Konfirmasi WA</button>
+              <button type="button" class="btn btn-outline" onclick="resetGuestForm()">Reset Form</button>
+            </div>
+          </form>
+
+          <div class="wa-confirm-panel" id="waConfirmPanel" style="display:none;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+              <div>
+                <strong style="color:#14532D; font-size:14.5px;">Langkah 3: Klik Tombol Kirim Konfirmasi ke Pengurus Inti</strong>
+                <div style="font-size:12px; color:#166534;">Data Anda otomatis tercatat. Silakan kirim bukti transfer ke WhatsApp pengurus resmi di bawah ini:</div>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm" onclick="copyGuestWaMessage()">Salin Teks Konfirmasi</button>
+            </div>
+
+            <div class="wa-btn-grid">
+              <div class="wa-target-card" id="waCardAdmin">
+                <div>
+                  <span class="badge badge-method">1. ADMIN APLIKASI</span>
+                  <div style="font-weight:800; color:var(--primary-dark); margin-top:4px;">Yuharman</div>
+                  <div style="font-size:12px; color:var(--text-muted);">WA: 0853 8227 9767</div>
+                </div>
+                <button type="button" class="btn btn-wa btn-sm" onclick="sendGuestWaTo('6285382279767', 'waCardAdmin', 'Admin')">
+                  Kirim WA ke Admin
+                </button>
+              </div>
+
+              <div class="wa-target-card" id="waCardKetua">
+                <div>
+                  <span class="badge badge-method">2. KETUA PANITIA</span>
+                  <div style="font-weight:800; color:var(--primary-dark); margin-top:4px;">Muhammad Husni</div>
+                  <div style="font-size:12px; color:var(--text-muted);">WA: +62 812-7127-5512</div>
+                </div>
+                <button type="button" class="btn btn-wa btn-sm" onclick="sendGuestWaTo('6281271275512', 'waCardKetua', 'Ketua')">
+                  Kirim WA ke Ketua
+                </button>
+              </div>
+
+              <div class="wa-target-card" id="waCardBendahara">
+                <div>
+                  <span class="badge badge-method">3. BENDAHARA PANITIA</span>
+                  <div style="font-weight:800; color:var(--primary-dark); margin-top:4px;">Ibu Asmidah</div>
+                  <div style="font-size:12px; color:var(--text-muted);">WA: +62 812-8572-7242</div>
+                </div>
+                <button type="button" class="btn btn-wa btn-sm" onclick="sendGuestWaTo('6281285727242', 'waCardBendahara', 'Bendahara')">
+                  Kirim WA ke Bendahara
+                </button>
+              </div>
+            </div>
+
+            <div style="margin-top:12px; background:var(--bg-card); border:1px dashed var(--emerald); border-radius:8px; padding:10px; font-size:12px; color:var(--text-main); white-space:pre-line;" id="waMessagePreview"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB UMUM 2: DAFTAR DONATUR PUBLIK ==================== -->
+      <section id="tab-daftar-donatur" class="tab-section">
+        <div class="stats-grid">
+          <div class="stat-card carryover">
+            <div class="stat-label">Sisa Kas Haul Tahun Lalu</div>
+            <div class="stat-value" id="pubCarryover">Rp 0</div>
+            <div class="stat-sub">Saldo awal kas panitia</div>
+          </div>
+          <div class="stat-card income">
+            <div class="stat-label">Total Donasi Terverifikasi (2027)</div>
+            <div class="stat-value" id="pubVerifiedIncome">Rp 0</div>
+            <div class="stat-sub" id="pubVerifiedCount">0 donatur sah tercatat</div>
+          </div>
+          <div class="stat-card pending">
+            <div class="stat-label">Konfirmasi Dalam Antrean</div>
+            <div class="stat-value" id="pubPendingIncome">Rp 0</div>
+            <div class="stat-sub" id="pubPendingCount">0 menunggu cek Bendahara</div>
+          </div>
+          <div class="stat-card balance">
+            <div class="stat-label">Total Kas Keseluruhan</div>
+            <div class="stat-value" id="pubGrandTotal">Rp 0</div>
+            <div class="stat-sub">Sisa tahun lalu + Donasi sah</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Daftar Donatur & Jamaah Haul Akbar 2027</div>
+            <button type="button" class="btn btn-gold btn-sm" onclick="switchTab('donasi-tamu')">+ Ikut Berdonasi Sekarang</button>
+          </div>
+
+          <div class="toolbar">
+            <input type="text" id="searchPublicDonor" placeholder="Cari nama donatur atau asal daerah..." oninput="renderPublicDonorTable()">
+            <select id="filterPublicStatus" onchange="renderPublicDonorTable()">
+              <option value="ALL">Semua Status Donasi</option>
+              <option value="Terverifikasi">Sudah Terverifikasi Bendahara</option>
+              <option value="Menunggu Verifikasi">Menunggu Verifikasi</option>
+            </select>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:50px;">No</th>
+                  <th>Tanggal</th>
+                  <th>Nama Donatur</th>
+                  <th>Alamat / Keterangan</th>
+                  <th>Saluran</th>
+                  <th>Nominal</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="tbodyPublicDonors"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB UMUM 3: GALERI GAMBAR & TAUTAN JADWAL ==================== -->
+      <section id="tab-aset" class="tab-section">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Galeri Poster Undangan, Spanduk & Dokumentasi Haul 2027</div>
+            <span class="badge badge-cat">Klik Gambar untuk Memperbesar</span>
+          </div>
+          <p style="font-size:13px; color:var(--text-muted); margin-bottom:14px;">
+            Dokumentasi visual resmi Peringatan Haul Akbar Al Arifbillah As-Sayyid Umar Baginda Sari Ke-427 & Al Arifbillah As-Syeikh KH. Bahri bin Pandak Tauhid Ke-29.
+          </p>
+          <div class="gallery-grid" id="driveGalleryContainer"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Tautan Resmi Undangan, Susunan Acara & Lokasi</div>
+          </div>
+          <div class="url-assets-grid" id="urlAssetsContainer"></div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB PANITIA 1: DASHBOARD KEUANGAN ==================== -->
+      <section id="tab-dashboard" class="tab-section">
+        <div class="hero-banner">
+          <div class="hero-info">
+            <span class="event-badge">PANEL KEUANGAN PANITIA</span>
+            <h3>Ringkasan Kas & Realisasi Anggaran Haul Akbar 2027</h3>
+            <p>Musholla Darul Muttaqien II / KH. Bahri Bin Pandak • Desa Tanjung Atap</p>
+          </div>
+          <div class="hero-actions" id="heroFinanceActions">
+            <button class="btn btn-gold" onclick="switchTab('penerimaan')">+ Verifikasi / Catat Masuk</button>
+            <button class="btn btn-outline" onclick="switchTab('pengeluaran')">+ Catat Pengeluaran</button>
+          </div>
+        </div>
+
+        <div id="roleReadonlyNotice" class="access-banner" style="display:none;">
+          <span><strong>Mode Lihat Saja (Ketua / Anggota):</strong> Anda dapat memantau seluruh saldo kas, rincian transaksi, dan laporan mingguan. Perubahan data kas dikunci khusus untuk <strong>Bendahara</strong> dan <strong>Admin</strong>.</span>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card carryover">
+            <div class="stat-label">Sisa Dana Tahun Lalu</div>
+            <div class="stat-value" id="statCarryover">Rp 0</div>
+            <div class="stat-sub">Saldo awal kas panitia</div>
+          </div>
+          <div class="stat-card income">
+            <div class="stat-label">Donasi Masuk Sah (2027)</div>
+            <div class="stat-value" id="statIncome">Rp 0</div>
+            <div class="stat-sub" id="statIncomeCount">0 donatur terverifikasi</div>
+          </div>
+          <div class="stat-card expense">
+            <div class="stat-label">Total Pengeluaran</div>
+            <div class="stat-value" id="statExpense">Rp 0</div>
+            <div class="stat-sub" id="statExpenseCount">0 transaksi belanja</div>
+          </div>
+          <div class="stat-card balance">
+            <div class="stat-label">Total Saldo Kas Akhir</div>
+            <div class="stat-value" id="statBalance">Rp 0</div>
+            <div class="stat-sub">Sisa tahun lalu + Donasi - Keluar</div>
+          </div>
+          <div class="stat-card pending">
+            <div class="stat-label">Menunggu Verifikasi DANA</div>
+            <div class="stat-value" id="statPending">Rp 0</div>
+            <div class="stat-sub" id="statPendingCount">0 transfer perlu dicek</div>
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap:16px;">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Realisasi Pengeluaran per Kategori</div>
+            </div>
+            <div id="dashboardCatBars"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Struktur Kepanitiaan & Kontak Resmi</div>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:9px; font-size:13px;">
+              <div style="display:flex; justify-content:space-between; padding:9px 12px; background:var(--bg-soft); border-radius:9px;">
+                <span>Ketua Panitia</span>
+                <strong>M. Husni (+62 812-7127-5512)</strong>
+              </div>
+              <div style="display:flex; justify-content:space-between; padding:9px 12px; background:var(--bg-soft); border-radius:9px;">
+                <span>Bendahara (DANA & BRI)</span>
+                <strong>Asmidah (+62 812-8572-7242)</strong>
+              </div>
+              <div style="display:flex; justify-content:space-between; padding:9px 12px; background:var(--bg-soft); border-radius:9px;">
+                <span>Admin Aplikasi</span>
+                <strong>Yuharman (0853-8227-9767)</strong>
+              </div>
+              <div style="display:flex; justify-content:space-between; padding:9px 12px; background:var(--bg-soft); border-radius:9px;">
+                <span>Anggota Panitia</span>
+                <strong>Ramdani, Raden, Ahmad Roihan</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB PANITIA 2: KAS AWAL & PENERIMAAN ==================== -->
+      <section id="tab-penerimaan" class="tab-section">
+        <div class="card" style="border-left: 5px solid var(--blue);">
+          <div class="card-header">
+            <div class="card-title">Kas Awal: Sisa Dana Tahun Lalu</div>
+            <span class="badge" style="background:var(--blue-bg); color:var(--blue);" id="badgeCarryoverVal">Rp 0</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+            <div style="flex:1; min-width:240px;">
+              <div style="font-size:13px; color:var(--text-muted);" id="carryoverNoteDisplay">Saldo sisa kas dari kepanitiaan Haul tahun sebelumnya.</div>
+            </div>
+            <form id="formCarryover" onsubmit="handleSaveCarryover(event)" style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+              <input type="number" id="inputCarryoverAmount" min="0" step="1000" placeholder="Nominal Sisa Dana (Rp)" style="width:190px;" required>
+              <input type="text" id="inputCarryoverNote" placeholder="Keterangan saldo awal..." style="width:220px;">
+              <button type="submit" class="btn btn-primary btn-sm">Simpan Saldo Awal</button>
+            </form>
+          </div>
+        </div>
+
+        <div class="card" id="cardFormIncome">
+          <div class="card-header">
+            <div class="card-title">Form Input Penerimaan / Donasi Baru</div>
+          </div>
+          <form id="formIncome" onsubmit="handleAddIncome(event)">
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Tanggal Transaksi *</label>
+                <input type="date" id="incDate" required>
+              </div>
+              <div class="form-group">
+                <label>Nama Donatur / Hamba Allah *</label>
+                <input type="text" id="incDonor" placeholder="Contoh: H. Ahmad / Keluarga Tanjung Atap" required>
+              </div>
+              <div class="form-group">
+                <label>Nominal Donasi (Rp) *</label>
+                <input type="number" id="incAmount" min="1000" step="500" placeholder="Contoh: 250000" required>
+              </div>
+              <div class="form-group">
+                <label>Metode Penerimaan *</label>
+                <select id="incMethod" onchange="toggleDanaFields()">
+                  <option value="Transfer DANA Bendahara">Transfer via DANA Bendahara (0812-8572-7242)</option>
+                  <option value="Transfer BRI Bendahara">Transfer via BRI Bendahara (564501016618533)</option>
+                  <option value="Tunai (Langsung ke Panitia)">Tunai / Cash (Langsung ke Panitia)</option>
+                </select>
+              </div>
+              <div class="form-group" id="danaSenderGroup">
+                <label>Nama / No. HP Pengirim / Ref Bukti</label>
+                <input type="text" id="incRef" placeholder="Contoh: DANA a.n. Budi / Ref #8821">
+              </div>
+              <div class="form-group">
+                <label>Alamat / Keterangan Tambahan</label>
+                <input type="text" id="incNote" placeholder="Contoh: Desa Tanjung Atap / Infaq Konsumsi">
+              </div>
+            </div>
+            <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;">
+              <button type="submit" class="btn btn-emerald">Simpan Penerimaan</button>
+              <button type="button" class="btn btn-outline" onclick="document.getElementById('formIncome').reset(); setTodayDates();">Reset Form</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Daftar Penerimaan & Verifikasi DANA</div>
+            <span class="badge badge-verified" id="badgeTotalIncome">Total Donasi Sah: Rp 0</span>
+          </div>
+
+          <div class="toolbar">
+            <input type="text" id="searchIncome" placeholder="Cari nama donatur / keterangan..." oninput="renderIncomeTable()">
+            <select id="filterIncomeStatus" onchange="renderIncomeTable()">
+              <option value="ALL">Semua Status</option>
+              <option value="Terverifikasi">Terverifikasi (Sah)</option>
+              <option value="Menunggu Verifikasi">Menunggu Verifikasi</option>
+            </select>
+            <select id="filterIncomeMethod" onchange="renderIncomeTable()">
+              <option value="ALL">Semua Metode</option>
+              <option value="Transfer DANA Bendahara">Transfer DANA</option>
+              <option value="Transfer BRI Bendahara">Transfer BRI</option>
+              <option value="Tunai (Langsung ke Panitia)">Tunai</option>
+            </select>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Tanggal</th>
+                  <th>Donatur</th>
+                  <th>Metode & Ref</th>
+                  <th>Nominal</th>
+                  <th>Status</th>
+                  <th>Petugas</th>
+                  <th class="col-finance-action">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="tbodyIncome"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB PANITIA 3: PENGELUARAN ==================== -->
+      <section id="tab-pengeluaran" class="tab-section">
+        <div class="card" id="cardFormExpense">
+          <div class="card-header">
+            <div class="card-title">Form Pencatatan Pengeluaran Terkategori</div>
+          </div>
+          <form id="formExpense" onsubmit="handleAddExpense(event)">
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Tanggal Pengeluaran *</label>
+                <input type="date" id="expDate" required>
+              </div>
+              <div class="form-group">
+                <label>Kategori Pengeluaran *</label>
+                <select id="expCategory" required>
+                  <option value="Konsumsi & Jamuan Santap Siang">1. Konsumsi & Jamuan Santap Siang</option>
+                  <option value="Tenda, Panggung, Sound & Dekorasi">2. Tenda, Panggung, Sound & Dekorasi</option>
+                  <option value="Bisyaarah Penceramah, Hadroh & Qori">3. Bisyaarah Penceramah, Hadroh & Qori</option>
+                  <option value="Percetakan Undangan, Baliho & ATK">4. Percetakan Undangan, Baliho & ATK</option>
+                  <option value="Kebersihan, Keamanan & Perlengkapan Makam">5. Kebersihan, Keamanan & Perlengkapan Makam</option>
+                  <option value="Transportasi, Listrik & Operasional">6. Transportasi, Listrik & Operasional</option>
+                  <option value="Biaya Tak Terduga / Lain-lain">7. Biaya Tak Terduga / Lain-lain</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Uraian / Item Belanja *</label>
+                <input type="text" id="expTitle" placeholder="Contoh: Pembelian beras 5 karung & bumbu dapur" required>
+              </div>
+              <div class="form-group">
+                <label>Nominal Pengeluaran (Rp) *</label>
+                <input type="number" id="expAmount" min="500" step="500" placeholder="Contoh: 1500000" required>
+              </div>
+              <div class="form-group">
+                <label>Sumber Dana / Pembayaran</label>
+                <select id="expSource">
+                  <option value="Kas Tunai Bendahara">Kas Tunai Bendahara</option>
+                  <option value="Saldo DANA Bendahara">Saldo DANA Bendahara (0812-8572-7242)</option>
+                  <option value="Rekening BRI Bendahara">Rekening BRI Bendahara</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Penanggung Jawab / No. Nota</label>
+                <input type="text" id="expPic" placeholder="Contoh: Ramdani / Nota Toko Berkah #04">
+              </div>
+            </div>
+            <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;">
+              <button type="submit" class="btn btn-crimson">Simpan Pengeluaran</button>
+              <button type="button" class="btn btn-outline" onclick="document.getElementById('formExpense').reset(); setTodayDates();">Reset Form</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Rincian Pengeluaran Anggaran Panitia</div>
+            <span class="badge" style="background:var(--crimson-bg); color:var(--crimson);" id="badgeTotalExpense">Total: Rp 0</span>
+          </div>
+
+          <div class="toolbar">
+            <input type="text" id="searchExpense" placeholder="Cari item belanja / penanggung jawab..." oninput="renderExpenseTable()">
+            <select id="filterExpenseCat" onchange="renderExpenseTable()">
+              <option value="ALL">Semua Kategori Pengeluaran</option>
+              <option value="Konsumsi & Jamuan Santap Siang">1. Konsumsi & Jamuan</option>
+              <option value="Tenda, Panggung, Sound & Dekorasi">2. Tenda, Panggung & Sound</option>
+              <option value="Bisyaarah Penceramah, Hadroh & Qori">3. Bisyaarah Penceramah & Hadroh</option>
+              <option value="Percetakan Undangan, Baliho & ATK">4. Percetakan & ATK</option>
+              <option value="Kebersihan, Keamanan & Perlengkapan Makam">5. Kebersihan & Makam</option>
+              <option value="Transportasi, Listrik & Operasional">6. Transportasi & Listrik</option>
+              <option value="Biaya Tak Terduga / Lain-lain">7. Tak Terduga / Lain-lain</option>
+            </select>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Tanggal</th>
+                  <th>Kategori</th>
+                  <th>Uraian Belanja</th>
+                  <th>Sumber & PJ</th>
+                  <th>Nominal</th>
+                  <th>Input Oleh</th>
+                  <th class="col-finance-action">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="tbodyExpense"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB PANITIA 4: LAPORAN MINGGUAN & CETAK ==================== -->
+      <section id="tab-laporan" class="tab-section">
+        <div class="card">
+          <div class="card-header no-print">
+            <div class="card-title">Laporan Keuangan Mingguan & Pertanggungjawaban Haul 2027</div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn btn-wa btn-sm" onclick="shareWeeklySummaryWA()">Kirim Rekap Minggu Ini ke WA</button>
+              <button class="btn btn-primary btn-sm" onclick="window.print()">Cetak / Simpan PDF</button>
+              <button class="btn btn-emerald btn-sm" onclick="exportCSV()">Unduh Excel (CSV)</button>
+            </div>
+          </div>
+
+          <div class="print-only" style="text-align:center; border-bottom:3px double #000; padding-bottom:10px; margin-bottom:16px;">
+            <div style="font-size:13pt; font-weight:bold;">PANITIA PERINGATAN HAUL AKBAR 2027</div>
+            <div style="font-size:11.5pt; font-weight:bold;">AL ARIFBILLAH AS-SAYYID UMAR BAGINDA SARI KE-427 &amp; AL ARIFBILLAH AS-SYEIKH KH. BAHRI BIN PANDAK TAUHID KE-29</div>
+            <div style="font-size:10pt;">Halaman Musholla Darul Muttaqien II / KH. Bahri Bin Pandak, Desa Tanjung Atap, Kec. Tanjung Batu, Kab. Ogan Ilir</div>
+          </div>
+
+          <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap:12px; margin-bottom:18px;">
+            <div style="padding:12px; border:1px solid var(--border-color); border-radius:10px; background:var(--blue-bg);">
+              <div style="font-size:11.5px; color:var(--blue);">Sisa Dana Tahun Lalu</div>
+              <div style="font-size:16px; font-weight:800; color:var(--blue);" id="repCarryover">Rp 0</div>
+            </div>
+            <div style="padding:12px; border:1px solid var(--border-color); border-radius:10px; background:var(--bg-soft);">
+              <div style="font-size:11.5px; color:var(--text-muted);">Donasi Masuk Sah (2027)</div>
+              <div style="font-size:16px; font-weight:800; color:var(--emerald);" id="repIncome">Rp 0</div>
+            </div>
+            <div style="padding:12px; border:1px solid var(--border-color); border-radius:10px; background:var(--bg-soft);">
+              <div style="font-size:11.5px; color:var(--text-muted);">Total Pengeluaran</div>
+              <div style="font-size:16px; font-weight:800; color:var(--crimson);" id="repExpense">Rp 0</div>
+            </div>
+            <div style="padding:12px; border:1px solid var(--border-color); border-radius:10px; background:var(--bg-soft);">
+              <div style="font-size:11.5px; color:var(--text-muted);">Saldo Akhir Kas</div>
+              <div style="font-size:16px; font-weight:800; color:var(--primary-dark);" id="repBalance">Rp 0</div>
+            </div>
+          </div>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+            <div>
+              <h4 style="color:var(--primary-dark);">A. Rekapitulasi Keuangan Per Minggu (Evaluasi Setiap Minggu Malam)</h4>
+              <div style="font-size:12px; color:var(--text-muted);">Periode: Mulai Desember 2026 (Minggu ke-1) s.d. 10 Februari 2027 (1 Bulan Pasca Acara Haul)</div>
+            </div>
+            <select id="filterWeeklyView" class="no-print" style="width:auto; min-width:210px;" onchange="renderReports()">
+              <option value="ALL">Tampilkan Semua Pekan (Des 2026 - Feb 2027)</option>
+              <option value="ACTIVE">Hanya Pekan Berjalan & Bertransaksi</option>
+            </select>
+          </div>
+          <div class="table-wrap" style="margin-bottom:22px;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Pekan</th>
+                  <th>Rentang Tanggal & Jadwal Laporan</th>
+                  <th>Saldo Awal</th>
+                  <th>Masuk Pekan Ini</th>
+                  <th>Keluar Pekan Ini</th>
+                  <th>Saldo Akhir</th>
+                  <th class="no-print">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="tbodyWeeklyReport"></tbody>
+            </table>
+          </div>
+
+          <h4 style="margin-bottom:8px; color:var(--primary-dark);">B. Rekapitulasi Pengeluaran per Kategori</h4>
+          <div class="table-wrap" style="margin-bottom:20px;">
+            <table>
+              <thead>
+                <tr>
+                  <th>No</th>
+                  <th>Kategori Pengeluaran</th>
+                  <th>Jumlah Transaksi</th>
+                  <th>Total Nominal</th>
+                  <th>Persentase</th>
+                </tr>
+              </thead>
+              <tbody id="tbodyReportCat"></tbody>
+            </table>
+          </div>
+
+          <h4 style="margin-bottom:8px; color:var(--primary-dark);">C. Buku Kas Umum (Sisa Tahun Lalu, Pemasukan Sah & Pengeluaran)</h4>
+          <div class="table-wrap" style="margin-bottom:24px;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Tanggal</th>
+                  <th>Uraian Transaksi</th>
+                  <th>Kategori / Metode</th>
+                  <th>Masuk (Rp)</th>
+                  <th>Keluar (Rp)</th>
+                  <th>Saldo (Rp)</th>
+                </tr>
+              </thead>
+              <tbody id="tbodyLedger"></tbody>
+            </table>
+          </div>
+
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:24px; margin-top:28px; text-align:center; page-break-inside:avoid;">
+            <div>
+              <div>Mengetahui,</div>
+              <div style="font-weight:700;">Ketua Pelaksana</div>
+              <div style="height:68px;"></div>
+              <div style="font-weight:800; text-decoration:underline;">Muhammad Husni</div>
+            </div>
+            <div>
+              <div>Tanjung Atap, <span id="printDateLabel">10 Januari 2027</span></div>
+              <div style="font-weight:700;">Bendahara Panitia</div>
+              <div style="height:68px;"></div>
+              <div style="font-weight:800; text-decoration:underline;">Asmidah</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB PANITIA 5: KEAMANAN, SHEET & PENGATURAN ==================== -->
+      <section id="tab-log" class="tab-section">
+        <!-- Kartu Manajemen PIN Panitia (Admin ubah semua PIN; Bendahara ubah PIN sendiri) -->
+        <div class="card" id="cardPinManagement" style="border-left: 5px solid var(--accent-gold);">
+          <div class="card-header">
+            <div class="card-title">Manajemen PIN Akses Panitia (4–8 Karakter)</div>
+            <span class="badge badge-cat" id="pinRoleScopeBadge">Hak Akses PIN</span>
+          </div>
+          <p id="pinScopeDesc" style="font-size:12.5px; color:var(--text-muted); margin-bottom:14px;">
+            Aturan PIN: <strong>4 hingga 8 karakter</strong>. Admin dapat mengubah/mereset PIN seluruh peran; Bendahara dapat mengubah PIN miliknya sendiri.
+          </p>
+
+          <!-- Form Admin: Ubah PIN Peran Mana Saja -->
+          <form id="formAdminChangePin" onsubmit="handleAdminPinChange(event)" style="display:none;">
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Pilih Peran Panitia *</label>
+                <select id="adminTargetRole" required>
+                  <option value="admin">Admin — Yuharman</option>
+                  <option value="bendahara">Bendahara — Asmidah</option>
+                  <option value="ketua">Ketua — M. Husni</option>
+                  <option value="anggota">Anggota — Panitia</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>PIN Baru (4–8 Karakter) *</label>
+                <input type="password" id="adminNewPin" minlength="4" maxlength="8" placeholder="Contoh: 482910 atau Ktu27" autocomplete="off" required>
+              </div>
+              <div class="form-group">
+                <label>Konfirmasi PIN Baru *</label>
+                <input type="password" id="adminConfirmPin" minlength="4" maxlength="8" placeholder="Ulangi PIN baru" autocomplete="off" required>
+              </div>
+              <div class="form-group" style="justify-content:flex-end;">
+                <label style="display:flex; align-items:center; gap:6px; font-weight:600; font-size:12px; cursor:pointer; margin-bottom:6px;">
+                  <input type="checkbox" style="width:auto;" onchange="togglePinInputsVisibility(this.checked, ['adminNewPin','adminConfirmPin'])">
+                  Tampilkan PIN Baru
+                </label>
+                <button type="submit" class="btn btn-primary">Simpan PIN Peran Terpilih</button>
+              </div>
+            </div>
+          </form>
+
+          <!-- Form Bendahara: Ubah PIN Milik Sendiri -->
+          <form id="formSelfChangePin" onsubmit="handleSelfPinChange(event)" style="display:none;">
+            <div class="form-grid">
+              <div class="form-group">
+                <label>PIN Anda Saat Ini *</label>
+                <input type="password" id="selfCurrentPin" minlength="4" maxlength="8" placeholder="Masukkan PIN lama" autocomplete="off" required>
+              </div>
+              <div class="form-group">
+                <label>PIN Baru Anda (4–8 Karakter) *</label>
+                <input type="password" id="selfNewPin" minlength="4" maxlength="8" placeholder="4–8 karakter" autocomplete="off" required>
+              </div>
+              <div class="form-group">
+                <label>Konfirmasi PIN Baru *</label>
+                <input type="password" id="selfConfirmPin" minlength="4" maxlength="8" placeholder="Ulangi PIN baru" autocomplete="off" required>
+              </div>
+              <div class="form-group" style="justify-content:flex-end;">
+                <label style="display:flex; align-items:center; gap:6px; font-weight:600; font-size:12px; cursor:pointer; margin-bottom:6px;">
+                  <input type="checkbox" style="width:auto;" onchange="togglePinInputsVisibility(this.checked, ['selfCurrentPin','selfNewPin','selfConfirmPin'])">
+                  Tampilkan PIN
+                </label>
+                <button type="submit" class="btn btn-emerald">Perbarui PIN Saya</button>
+              </div>
+            </div>
+          </form>
+
+          <div id="pinLockedInfo" class="access-banner" style="display:none; margin-bottom:0;">
+            Perubahan PIN hanya tersedia untuk <strong>Admin</strong> (semua peran) dan <strong>Bendahara</strong> (PIN sendiri).
+          </div>
+        </div>
+<div class="card" id="cardGasConfig" style="border-left: 5px solid var(--emerald);">
+          <div class="card-header">
+            <div class="card-title">Koneksi Database Google Sheets (Web App URL)</div>
+            <span class="badge badge-verified" id="gasStatusBadge">Belum Terhubung</span>
+          </div>
+          <p style="font-size:12.5px; color:var(--text-muted); margin-bottom:10px;">
+            Tempelkan <strong>URL Web App</strong> hasil <em>Deploy</em> dari Google Apps Script di bawah ini agar seluruh data donasi dan kas tersinkronisasi otomatis antar-perangkat panitia.
+          </p>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <input type="url" id="inputGasWebAppUrl" placeholder="https://script.google.com/macros/s/AKfycb.../exec" style="flex:1; min-width:260px;">
+            <button type="button" class="btn btn-emerald btn-sm" onclick="saveGasWebAppUrl()">Simpan & Sinkronkan</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="syncFromGoogleSheets(true)">Tarik Data Sheet</button>
+          </div>
+        </div>
+
+        <div class="card" id="cardManageUrls">
+          <div class="card-header">
+            <div class="card-title">Pengaturan Tautan URL Undangan & Dokumen Publik</div>
+          </div>
+          <p style="font-size:12.5px; color:var(--text-muted); margin-bottom:12px;">
+            Perbarui tautan URL Google Drive, poster digital, atau jadwal susunan acara yang tampil di menu umum <strong>Galeri Undangan & Jadwal</strong>.
+          </p>
+          <div id="urlEditorList" style="display:flex; flex-direction:column; gap:12px;"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Cadangkan & Pulihkan Data Aplikasi (JSON)</div>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn btn-primary btn-sm" onclick="exportBackupJSON()">Unduh Backup Data (.JSON)</button>
+            <label class="btn btn-outline btn-sm" style="cursor:pointer; margin:0;">
+              Pulihkan dari File Backup
+              <input type="file" accept=".json" style="display:none;" onchange="importBackupJSON(event)">
+            </label>
+            <button class="btn btn-crimson btn-sm" id="btnResetDemo" onclick="resetToInitialData()">Reset Data ke Awal</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Jejak Audit & Aktivitas Sistem</div>
+          </div>
+          <div id="activityLogList"></div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- BOTTOM NAVIGATION (MOBILE) -->
+  <nav class="bottom-nav" id="bottomNav">
+    <button class="bnav-btn active" data-tab="donasi-tamu" data-roles="admin,bendahara,ketua,anggota,tamu" onclick="switchTab('donasi-tamu')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      <span>Donasi</span>
+    </button>
+    <button class="bnav-btn" data-tab="daftar-donatur" data-roles="admin,bendahara,ketua,anggota,tamu" onclick="switchTab('daftar-donatur')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+      <span>Donatur</span>
+    </button>
+    <button class="bnav-btn" data-tab="aset" data-roles="admin,bendahara,ketua,anggota,tamu" onclick="switchTab('aset')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+      <span>Galeri</span>
+    </button>
+    <button class="bnav-btn" data-tab="dashboard" data-roles="admin,bendahara,ketua,anggota" onclick="switchTab('dashboard')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+      <span>Kas</span>
+    </button>
+    <button class="bnav-btn" data-tab="penerimaan" data-roles="admin,bendahara,ketua,anggota" onclick="switchTab('penerimaan')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+      <span>Masuk</span>
+    </button>
+    <button class="bnav-btn" data-tab="pengeluaran" data-roles="admin,bendahara,ketua,anggota" onclick="switchTab('pengeluaran')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/></svg>
+      <span>Keluar</span>
+    </button>
+    <button class="bnav-btn" data-tab="laporan" data-roles="admin,bendahara,ketua,anggota" onclick="switchTab('laporan')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg>
+      <span>Laporan</span>
+    </button>
+  </nav>
+</div>
+
+<!-- TOAST NOTIFICATION -->
+<div class="toast" id="toastBox">Tersimpan!</div>
+
+<script>
+  // ==================== KEAMANAN BERLAPIS, ATURAN PIN & HAK AKSES ====================
+  const PIN_MIN_LEN = 4;
+  const PIN_MAX_LEN = 8;
+  const MAX_FAILED_ATTEMPTS = 5;
+  const LOCKOUT_DURATION_MS = 5 * 60 * 1000; // 5 menit
+  const PIN_SALT = 'HAUL2027_DARUL_MUTTAQIEN_SALT_V1::';
+
+  const ROLE_PROFILES = {
+    admin: { id: 'admin', name: 'Yuharman (Admin)', role: 'admin', roleLabel: 'Admin (Full Akses)', canManageFinance: true },
+    bendahara: { id: 'bendahara', name: 'Asmidah (Bendahara)', role: 'bendahara', roleLabel: 'Bendahara (Kelola Kas)', canManageFinance: true },
+    ketua: { id: 'ketua', name: 'M. Husni (Ketua)', role: 'ketua', roleLabel: 'Ketua (Lihat Laporan)', canManageFinance: false },
+    anggota: { id: 'anggota', name: 'Panitia / Anggota', role: 'anggota', roleLabel: 'Anggota (Lihat Laporan)', canManageFinance: false }
+  };
+
+  // PIN awal default (4-8 karakter) di-hash saat inisialisasi; tidak pernah ditampilkan di UI publik
+  const DEFAULT_PLAIN_PINS = {
+    admin: '482719',
+    bendahara: '258036',
+    ketua: '194527',
+    anggota: '739184'
+  };
+
+  const GUEST_PROFILE = {
+    id: 'tamu',
+    name: 'Jamaah / Umum',
+    role: 'tamu',
+    roleLabel: 'Akses Publik',
+    canManageFinance: false
+  };
+
+  const EXPENSE_CATEGORIES = [
+    'Konsumsi & Jamuan Santap Siang',
+    'Tenda, Panggung, Sound & Dekorasi',
+    'Bisyaarah Penceramah, Hadroh & Qori',
+    'Percetakan Undangan, Baliho & ATK',
+    'Kebersihan, Keamanan & Perlengkapan Makam',
+    'Transportasi, Listrik & Operasional',
+    'Biaya Tak Terduga / Lain-lain'
+  ];
+
+  const WEEKLY_SCHEDULE = [
+    { weekNo: 1, label: 'Minggu ke-1 (Desember 2026)', start: '2026-12-01', end: '2026-12-06', reportNight: 'Ahad Malam, 06 Des 2026' },
+    { weekNo: 2, label: 'Minggu ke-2 (Desember 2026)', start: '2026-12-07', end: '2026-12-13', reportNight: 'Ahad Malam, 13 Des 2026' },
+    { weekNo: 3, label: 'Minggu ke-3 (Desember 2026)', start: '2026-12-14', end: '2026-12-20', reportNight: 'Ahad Malam, 20 Des 2026' },
+    { weekNo: 4, label: 'Minggu ke-4 (Desember 2026)', start: '2026-12-21', end: '2026-12-27', reportNight: 'Ahad Malam, 27 Des 2026' },
+    { weekNo: 5, label: 'Minggu ke-5 (Pergantian Tahun)', start: '2026-12-28', end: '2027-01-03', reportNight: 'Ahad Malam, 03 Jan 2027' },
+    { weekNo: 6, label: 'Minggu ke-6 (Pekan Puncak Haul)', start: '2027-01-04', end: '2027-01-10', reportNight: 'Ahad Malam, 10 Jan 2027 (Hari H)' },
+    { weekNo: 7, label: 'Minggu ke-7 (Pasca Haul I)', start: '2027-01-11', end: '2027-01-17', reportNight: 'Ahad Malam, 17 Jan 2027' },
+    { weekNo: 8, label: 'Minggu ke-8 (Pasca Haul II)', start: '2027-01-18', end: '2027-01-24', reportNight: 'Ahad Malam, 24 Jan 2027' },
+    { weekNo: 9, label: 'Minggu ke-9 (Pasca Haul III)', start: '2027-01-25', end: '2027-01-31', reportNight: 'Ahad Malam, 31 Jan 2027' },
+    { weekNo: 10, label: 'Minggu ke-10 (Penutupan LPJ)', start: '2027-02-01', end: '2027-02-10', reportNight: 'Rabu Malam, 10 Feb 2027 (Final)' }
+  ];
+
+  function getDriveThumbUrl(driveLink) {
+    const match = String(driveLink || '').match(/\/d\/([a-zA-Z0-9_-]+)/);
+    if (match && match[1]) {
+      return `https://drive.google.com/thumbnail?id=${match[1]}&sz=w1000`;
+    }
+    return driveLink;
+  }
+
+  const INITIAL_GALLERY_IMAGES = [
+    {
+      id: 'GBR-01',
+      tag: 'DOKUMENTASI 01',
+      title: 'Dokumentasi & Poster Haul Akbar 2027 (Bagian 1)',
+      driveUrl: 'https://drive.google.com/file/d/1hxwC6eOI9OQM8ftHhFA6GY2UPLGl8Xca/view?usp=drive_link'
+    },
+    {
+      id: 'GBR-02',
+      tag: 'DOKUMENTASI 02',
+      title: 'Dokumentasi & Poster Haul Akbar 2027 (Bagian 2)',
+      driveUrl: 'https://drive.google.com/file/d/1pD_bMoqNjgt7-R4NyC1a8F_e0cuZgJKc/view?usp=drive_link'
+    },
+    {
+      id: 'GBR-03',
+      tag: 'DOKUMENTASI 03',
+      title: 'Dokumentasi & Poster Haul Akbar 2027 (Bagian 3)',
+      driveUrl: 'https://drive.google.com/file/d/16ZjvPv3HlcTQGw1MY9az4fZhz6aWi5OL/view?usp=drive_link'
+    },
+    {
+      id: 'GBR-04',
+      tag: 'DOKUMENTASI 04',
+      title: 'Dokumentasi & Poster Haul Akbar 2027 (Bagian 4)',
+      driveUrl: 'https://drive.google.com/file/d/13ui0rLucC-AHWeAylo9KcWzLFBSeTQEB/view?usp=drive_link'
+    }
+  ];
+
+  const STORAGE_KEY = 'adm_haul_2027_v4_secure';
+  const PIN_HASH_KEY = 'adm_haul_2027_pin_hashes_v1';
+  const AUTH_GUARD_KEY = 'adm_haul_2027_auth_guard_v1';
+  const SESSION_KEY = 'adm_haul_2027_session_v4';
+  const THEME_KEY = 'adm_haul_2027_theme';
+  const GAS_URL_KEY = 'adm_haul_2027_gas_url';
+  const DEFAULT_GAS_WEB_APP_URL = '';
+
+  const DEFAULT_DATA = {
+    carryover: {
+      amount: 3250000,
+      note: 'Sisa saldo kas kepanitiaan Haul Akbar tahun sebelumnya yang diserahkan ke Bendahara (Ibu Asmidah)'
+    },
+    incomes: [
+      { id: 'INC-001', date: '2026-12-03', donor: 'Keluarga Besar H. Abdul Rahman', amount: 1500000, method: 'Transfer DANA Bendahara', ref: 'DANA 0812-8572-7242 (Ref #9104)', note: 'Desa Tanjung Atap', status: 'Terverifikasi', createdBy: 'Asmidah (Bendahara)' },
+      { id: 'INC-002', date: '2026-12-05', donor: 'Hamba Allah (Palembang)', amount: 750000, method: 'Transfer BRI Bendahara', ref: 'BRI 5645-0101-6618-533', note: 'Infaq Konsumsi Haul 2027', status: 'Terverifikasi', createdBy: 'Asmidah (Bendahara)' },
+      { id: 'INC-003', date: '2026-12-06', donor: 'Jamaah Pengajian Musholla Darul Muttaqien II', amount: 1200000, method: 'Tunai (Langsung ke Panitia)', ref: 'Kotak Amal / Tunai', note: 'Kolekte Malam Jumat', status: 'Terverifikasi', createdBy: 'Asmidah (Bendahara)' },
+      { id: 'INC-004', date: '2026-12-06', donor: 'Sdr. Hendra Wijaya', amount: 300000, method: 'Transfer DANA Bendahara', ref: 'DANA a.n. Hendra W.', note: 'Tanjung Batu - Konfirmasi WA', status: 'Menunggu Verifikasi', createdBy: 'Portal Tamu' }
+    ],
+    expenses: [
+      { id: 'EXP-001', date: '2026-12-04', category: 'Percetakan Undangan, Baliho & ATK', title: 'Cetak 300 lembar undangan resmi & 2 spanduk utama', amount: 650000, source: 'Kas Tunai Bendahara', pic: 'Ahmad Roihan / Nota #01', createdBy: 'Asmidah (Bendahara)' },
+      { id: 'EXP-002', date: '2026-12-06', category: 'Kebersihan, Keamanan & Perlengkapan Makam', title: 'Pembelian cat tembok, kuas & perlengkapan gotong royong area makam', amount: 480000, source: 'Saldo DANA Bendahara', pic: 'Ramdani / Nota #02', createdBy: 'Asmidah (Bendahara)' }
+    ],
+    galleryImages: INITIAL_GALLERY_IMAGES,
+    resourceUrls: [
+      {
+        id: 'URL-01',
+        category: 'UNDANGAN RESMI',
+        title: 'E-Undangan & Poster Peringatan Haul Akbar 2027',
+        desc: 'Undangan digital resmi Peringatan Haul Akbar ke-427 & ke-29 (Ahad, 10 Januari 2027).',
+        url: 'https://drive.google.com/file/d/16QV032Q7SCzNc98WgC-w9X5TxaniGquC/view?usp=drive_link'
+      },
+      {
+        id: 'URL-02',
+        category: 'JADWAL & RUNDOWN',
+        title: 'Susunan Acara & Jadwal Pelaksanaan Haul',
+        desc: 'Rincian jadwal pembukaan, pembacaan Yasin & Tahlil, manaqib, hingga mauidhoh hasanah.',
+        url: 'https://darulmuttaqien.my.id/susunan-acara-haul-2027'
+      },
+      {
+        id: 'URL-03',
+        category: 'LOKASI & RUTE',
+        title: 'Peta Lokasi Musholla Darul Muttaqien II (Google Maps)',
+        desc: 'Titik lokasi acara di Desa Tanjung Atap, Kec. Tanjung Batu, Kab. Ogan Ilir.',
+        url: 'https://maps.google.com/?q=Desa+Tanjung+Atap+Tanjung+Batu+Ogan+Ilir'
+      }
+    ],
+    logs: [
+      { time: '2026-12-06 18:10', user: 'Portal Tamu', role: 'Tamu', type: 'create', desc: 'Konfirmasi transfer DANA Rp 300.000 dari Sdr. Hendra Wijaya (Menunggu verifikasi)' },
+      { time: '2026-12-04 14:20', user: 'Asmidah (Bendahara)', role: 'Bendahara', type: 'create', desc: 'Mencatat pengeluaran cetak undangan & spanduk Rp 650.000' },
+      { time: '2026-12-01 08:00', user: 'Asmidah (Bendahara)', role: 'Bendahara', type: 'verify', desc: 'Menetapkan Kas Awal Sisa Dana Tahun Lalu sebesar Rp 3.250.000' }
+    ]
+  };
+
+  let appData = loadData();
+  let pinHashes = {};
+  let authGuard = loadAuthGuard();
+  let currentUser = loadSession() || GUEST_PROFILE;
+  let lastGuestWaMessage = '';
+  let lockoutTimerInterval = null;
+
+  // Hash SHA-256 (dengan fallback deterministik bila konteks non-HTTPS lokal)
+  async function hashPin(pin) {
+    const payload = `${PIN_SALT}${String(pin).trim()}`;
+    if (window.crypto && window.crypto.subtle) {
+      const buf = new TextEncoder().encode(payload);
+      const digest = await window.crypto.subtle.digest('SHA-256', buf);
+      return Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+    let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+    for (let i = 0; i < payload.length; i++) {
+      const ch = payload.charCodeAt(i);
+      h1 = Math.imul(h1 ^ ch, 2654435761);
+      h2 = Math.imul(h2 ^ ch, 1597334677);
+    }
+    h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+    h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+    return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(16);
+  }
+
+  async function initPinStore() {
+    try {
+      const raw = localStorage.getItem(PIN_HASH_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.admin && parsed.bendahara && parsed.ketua && parsed.anggota) {
+          pinHashes = parsed;
+          return;
+        }
+      }
+    } catch (e) {}
+
+    const initial = {};
+    for (const roleKey of Object.keys(DEFAULT_PLAIN_PINS)) {
+      initial[roleKey] = await hashPin(DEFAULT_PLAIN_PINS[roleKey]);
+    }
+    pinHashes = initial;
+    localStorage.setItem(PIN_HASH_KEY, JSON.stringify(pinHashes));
+  }
+
+  function loadAuthGuard() {
+    try {
+      const raw = localStorage.getItem(AUTH_GUARD_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        return {
+          failedAttempts: Number(parsed.failedAttempts) || 0,
+          lockUntil: Number(parsed.lockUntil) || 0
+        };
+      }
+    } catch (e) {}
+    return { failedAttempts: 0, lockUntil: 0 };
+  }
+
+  function saveAuthGuard() {
+    localStorage.setItem(AUTH_GUARD_KEY, JSON.stringify(authGuard));
+  }
+
+  function validatePinFormat(pin) {
+    const trimmed = String(pin || '').trim();
+    if (trimmed.length < PIN_MIN_LEN || trimmed.length > PIN_MAX_LEN) {
+      return `PIN harus terdiri dari ${PIN_MIN_LEN} sampai ${PIN_MAX_LEN} karakter.`;
+    }
+    if (/\s/.test(trimmed)) {
+      return 'PIN tidak boleh mengandung spasi.';
+    }
+    return null;
+  }
+
+  function getRemainingLockSeconds() {
+    const diff = (authGuard.lockUntil || 0) - Date.now();
+    return diff > 0 ? Math.ceil(diff / 1000) : 0;
+  }
+
+  function formatDurationMMSS(totalSec) {
+    const m = Math.floor(totalSec / 60);
+    const s = totalSec % 60;
+    return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+  }
+
+  function updateLockoutUI() {
+    const sec = getRemainingLockSeconds();
+    const box = document.getElementById('loginLockoutBox');
+    const input = document.getElementById('loginAccessCode');
+    const submitBtn = document.getElementById('btnSubmitLogin');
+
+    if (sec > 0) {
+      if (box) {
+        box.style.display = 'block';
+        box.textContent = `Akses login dikunci sementara karena ${MAX_FAILED_ATTEMPTS}x salah PIN. Coba lagi dalam ${formatDurationMMSS(sec)}.`;
+      }
+      if (input) input.disabled = true;
+      if (submitBtn) submitBtn.disabled = true;
+
+      if (!lockoutTimerInterval) {
+        lockoutTimerInterval = setInterval(() => {
+          const rem = getRemainingLockSeconds();
+          if (rem <= 0) {
+            clearInterval(lockoutTimerInterval);
+            lockoutTimerInterval = null;
+            authGuard.failedAttempts = 0;
+            authGuard.lockUntil = 0;
+            saveAuthGuard();
+            updateLockoutUI();
+          } else {
+            updateLockoutUI();
+          }
+        }, 1000);
+      }
+    } else {
+      if (lockoutTimerInterval) {
+        clearInterval(lockoutTimerInterval);
+        lockoutTimerInterval = null;
+      }
+      if (box) {
+        box.style.display = 'none';
+        box.textContent = '';
+      }
+      if (input) input.disabled = false;
+      if (submitBtn) submitBtn.disabled = false;
+    }
+  }
+
+  function togglePinInputsVisibility(show, ids) {
+    const type = show ? 'text' : 'password';
+    ids.forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.type = type;
+    });
+  }
+
+  async function handleAdminPinChange(e) {
+    e.preventDefault();
+    if (!currentUser || currentUser.role !== 'admin') {
+      showToast('Hanya Admin yang dapat mengubah PIN semua peran');
+      return;
+    }
+
+    const targetRole = document.getElementById('adminTargetRole').value;
+    const newPin = document.getElementById('adminNewPin').value.trim();
+    const confirmPin = document.getElementById('adminConfirmPin').value.trim();
+
+    const formatErr = validatePinFormat(newPin);
+    if (formatErr) {
+      alert(formatErr);
+      return;
+    }
+    if (newPin !== confirmPin) {
+      alert('Konfirmasi PIN baru tidak cocok.');
+      return;
+    }
+
+    pinHashes[targetRole] = await hashPin(newPin);
+    localStorage.setItem(PIN_HASH_KEY, JSON.stringify(pinHashes));
+
+    document.getElementById('formAdminChangePin').reset();
+    addLog('verify', `Admin mengubah PIN akses untuk peran "${targetRole.toUpperCase()}"`);
+    showToast(`PIN untuk peran ${targetRole.toUpperCase()} berhasil diperbarui!`);
+  }
+
+  async function handleSelfPinChange(e) {
+    e.preventDefault();
+    if (!currentUser || currentUser.role !== 'bendahara') {
+      showToast('Akses ditolak');
+      return;
+    }
+
+    const currentPin = document.getElementById('selfCurrentPin').value.trim();
+    const newPin = document.getElementById('selfNewPin').value.trim();
+    const confirmPin = document.getElementById('selfConfirmPin').value.trim();
+
+    const currentHash = await hashPin(currentPin);
+    if (currentHash !== pinHashes.bendahara) {
+      alert('PIN Anda saat ini tidak sesuai.');
+      return;
+    }
+
+    const formatErr = validatePinFormat(newPin);
+    if (formatErr) {
+      alert(formatErr);
+      return;
+    }
+    if (newPin !== confirmPin) {
+      alert('Konfirmasi PIN baru tidak cocok.');
+      return;
+    }
+
+    pinHashes.bendahara = await hashPin(newPin);
+    localStorage.setItem(PIN_HASH_KEY, JSON.stringify(pinHashes));
+
+    document.getElementById('formSelfChangePin').reset();
+    addLog('verify', 'Bendahara memperbarui PIN akses miliknya sendiri');
+    showToast('PIN Bendahara berhasil diperbarui!');
+  }
+
+  // ==================== GOOGLE SHEETS SYNC ====================
+  function getGasUrl() {
+    return (localStorage.getItem(GAS_URL_KEY) || DEFAULT_GAS_WEB_APP_URL || '').trim();
+  }
+
+  function saveGasWebAppUrl() {
+    if (!currentUser || !currentUser.canManageFinance) {
+      showToast('Akses ditolak');
+      return;
+    }
+    const val = document.getElementById('inputGasWebAppUrl').value.trim();
+    localStorage.setItem(GAS_URL_KEY, val);
+    updateGasStatusBadge();
+    showToast('URL Web App Google Sheets disimpan!');
+    if (val) syncFromGoogleSheets(true);
+  }
+
+  function updateGasStatusBadge() {
+    const url = getGasUrl();
+    const badge = document.getElementById('gasStatusBadge');
+    const dot = document.getElementById('syncDot');
+    const text = document.getElementById('syncText');
+    const input = document.getElementById('inputGasWebAppUrl');
+    if (input && input.value !== url) input.value = url;
+
+    if (url && url.startsWith('https://script.google.com/')) {
+      if (badge) { badge.textContent = 'Terhubung Sheet'; badge.className = 'badge badge-verified'; }
+      if (dot) { dot.className = 'sync-dot online'; }
+      if (text) { text.textContent = 'Sheet Aktif'; }
+    } else {
+      if (badge) { badge.textContent = 'Mode Lokal'; badge.className = 'badge badge-pending'; }
+      if (dot) { dot.className = 'sync-dot'; }
+      if (text) { text.textContent = 'Lokal'; }
+    }
+  }
+
+  async function syncFromGoogleSheets(notify = false) {
+    const url = getGasUrl();
+    updateGasStatusBadge();
+    if (!url || !url.startsWith('https://script.google.com/')) {
+      if (notify) showToast('Masukkan URL Web App Google Sheets terlebih dahulu');
+      return;
+    }
+
+    const dot = document.getElementById('syncDot');
+    const text = document.getElementById('syncText');
+    if (dot) dot.className = 'sync-dot syncing';
+    if (text) text.textContent = 'Sinkron...';
+
+    try {
+      const res = await fetch(url);
+      const result = await res.json();
+      if (result.status === 'success') {
+        if (result.carryover && result.carryover.Nominal_Sisa_Lalu !== undefined) {
+          appData.carryover.amount = Number(result.carryover.Nominal_Sisa_Lalu) || 0;
+          if (result.carryover.Keterangan) appData.carryover.note = result.carryover.Keterangan;
+        }
+        if (Array.isArray(result.incomes) && result.incomes.length > 0) {
+          appData.incomes = result.incomes.map(r => ({
+            id: r.ID,
+            date: String(r.Tanggal || '').slice(0, 10),
+            donor: r.Nama_Donatur,
+            amount: Number(r.Nominal) || 0,
+            method: r.Metode_Penerimaan,
+            ref: r.Referensi_Pengirim,
+            note: r.Alamat_Keterangan,
+            status: r.Status_Verifikasi,
+            createdBy: r.Petugas_Input
+          })).reverse();
+        }
+        if (Array.isArray(result.expenses) && result.expenses.length > 0) {
+          appData.expenses = result.expenses.map(r => ({
+            id: r.ID,
+            date: String(r.Tanggal || '').slice(0, 10),
+            category: r.Kategori,
+            title: r.Uraian_Belanja,
+            amount: Number(r.Nominal) || 0,
+            source: r.Sumber_Dana,
+            pic: r.Penanggung_Jawab_Nota,
+            createdBy: r.Petugas_Input
+          })).reverse();
+        }
+        saveData();
+        renderAll();
+        if (dot) dot.className = 'sync-dot online';
+        if (text) text.textContent = 'Sheet Aktif';
+        if (notify) showToast('Data berhasil disinkronkan dari Google Sheets!');
+      }
+    } catch (err) {
+      console.warn('Sync GET gagal:', err);
+      if (dot) dot.className = 'sync-dot';
+      if (text) text.textContent = 'Lokal';
+      if (notify) showToast('Gagal menarik data Sheet (cek izin Web App)');
+    }
+  }
+
+  async function pushToGoogleSheets(payload) {
+    const url = getGasUrl();
+    if (!url || !url.startsWith('https://script.google.com/')) return;
+    try {
+      await fetch(url, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+    } catch (err) {
+      console.warn('Sync POST gagal:', err);
+    }
+  }
+
+  function loadData() {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (!parsed.carryover) parsed.carryover = { amount: 0, note: '' };
+        if (!parsed.resourceUrls) parsed.resourceUrls = DEFAULT_DATA.resourceUrls;
+        if (!parsed.galleryImages || parsed.galleryImages.length === 0) parsed.galleryImages = INITIAL_GALLERY_IMAGES;
+        return parsed;
+      }
+    } catch (e) {}
+    return JSON.parse(JSON.stringify(DEFAULT_DATA));
+  }
+
+  function saveData() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+  }
+
+  function loadSession() {
+    try {
+      const s = sessionStorage.getItem(SESSION_KEY);
+      return s ? JSON.parse(s) : null;
+    } catch (e) { return null; }
+  }
+
+  function saveSession(user) {
+    sessionStorage.setItem(SESSION_KEY, JSON.stringify(user));
+  }
+
+  // ==================== THEME SWITCHER ====================
+  function initTheme() {
+    const savedTheme = localStorage.getItem(THEME_KEY) || 'emerald';
+    applyTheme(savedTheme);
+  }
+
+  function toggleTheme() {
+    const current = document.documentElement.getAttribute('data-theme') || 'emerald';
+    const next = current === 'emerald' ? 'bronze' : 'emerald';
+    applyTheme(next);
+    localStorage.setItem(THEME_KEY, next);
+    showToast(next === 'emerald' ? 'Tampilan: Royal Emerald & Gold' : 'Tampilan: Warm Parchment & Bronze');
+  }
+
+  function applyTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    const label = document.getElementById('themeLabel');
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (theme === 'emerald') {
+      if (label) label.textContent = 'Tema: Emerald Gold';
+      if (metaTheme) metaTheme.setAttribute('content', '#07291E');
+    } else {
+      if (label) label.textContent = 'Tema: Royal Bronze';
+      if (metaTheme) metaTheme.setAttribute('content', '#281508');
+    }
+  }
+
+  // ==================== MODAL PREVIEW GAMBAR ====================
+  function openImageModal(title, thumbUrl, driveUrl) {
+    document.getElementById('previewImgTitle').textContent = title;
+    document.getElementById('previewImgTag').src = thumbUrl;
+    document.getElementById('previewImgDriveLink').href = driveUrl;
+    document.getElementById('imagePreviewModal').classList.add('open');
+  }
+
+  function closeImageModal() {
+    document.getElementById('imagePreviewModal').classList.remove('open');
+  }
+
+  // ==================== AUTH & ROLE MANAGEMENT ====================
+  function handleAuthButtonClick() {
+    if (currentUser.role === 'tamu') {
+      updateLockoutUI();
+      document.getElementById('loginModal').classList.add('open');
+      setTimeout(() => {
+        const inp = document.getElementById('loginAccessCode');
+        if (inp && !inp.disabled) inp.focus();
+      }, 100);
+    } else {
+      if (confirm(`Keluar dari sesi ${currentUser.name} dan kembali ke Mode Umum?`)) {
+        logoutToPublic();
+      }
+    }
+  }
+
+  function closeLoginModal() {
+    document.getElementById('loginModal').classList.remove('open');
+  }
+
+  async function handleCodeLogin(e) {
+    e.preventDefault();
+    const lockSec = getRemainingLockSeconds();
+    if (lockSec > 0) {
+      updateLockoutUI();
+      return;
+    }
+
+    const codeInput = document.getElementById('loginAccessCode').value.trim();
+    const formatErr = validatePinFormat(codeInput);
+    if (formatErr) {
+      alert(formatErr);
+      return;
+    }
+
+    const inputHash = await hashPin(codeInput);
+    const matchedRoleKey = Object.keys(pinHashes).find(k => pinHashes[k] === inputHash);
+
+    if (!matchedRoleKey || !ROLE_PROFILES[matchedRoleKey]) {
+      authGuard.failedAttempts = (Number(authGuard.failedAttempts) || 0) + 1;
+      const sisaPercobaan = MAX_FAILED_ATTEMPTS - authGuard.failedAttempts;
+
+      if (authGuard.failedAttempts >= MAX_FAILED_ATTEMPTS) {
+        authGuard.lockUntil = Date.now() + LOCKOUT_DURATION_MS;
+        authGuard.failedAttempts = 0;
+        saveAuthGuard();
+        updateLockoutUI();
+        alert(`PIN salah ${MAX_FAILED_ATTEMPTS} kali berturut-turut. Login dikunci selama 5 menit.`);
+      } else {
+        saveAuthGuard();
+        alert(`PIN tidak dikenali. Sisa percobaan sebelum jeda 5 menit: ${sisaPercobaan} kali.`);
+      }
+      return;
+    }
+
+    // Berhasil login: reset counter gagal
+    authGuard.failedAttempts = 0;
+    authGuard.lockUntil = 0;
+    saveAuthGuard();
+    updateLockoutUI();
+
+    currentUser = ROLE_PROFILES[matchedRoleKey];
+    saveSession(currentUser);
+    document.getElementById('loginAccessCode').value = '';
+    closeLoginModal();
+    applyRoleUI();
+    switchTab('dashboard');
+    addLog('verify', `${currentUser.name} masuk ke panel panitia`);
+    showToast(`Selamat datang, ${currentUser.name}`);
+  }
+
+  function logoutToPublic() {
+    currentUser = GUEST_PROFILE;
+    sessionStorage.removeItem(SESSION_KEY);
+    applyRoleUI();
+    switchTab('donasi-tamu');
+    showToast('Beralih ke Mode Umum (Jamaah / Donatur)');
+  }
+
+  function applyRoleUI() {
+    const isGuest = currentUser.role === 'tamu';
+    const isAdmin = currentUser.role === 'admin';
+    const isBendahara = currentUser.role === 'bendahara';
+    const canManage = Boolean(currentUser.canManageFinance);
+
+    document.getElementById('sbUserName').textContent = currentUser.name;
+    document.getElementById('sbUserRole').textContent = currentUser.roleLabel;
+    document.getElementById('topUserName').textContent = isGuest ? 'Mode Umum' : currentUser.name;
+    document.getElementById('topUserRole').textContent = isGuest ? 'Login Panitia' : 'Keluar';
+    document.getElementById('sbAuthBtn').textContent = isGuest ? 'Login Panitia' : 'Keluar';
+    document.getElementById('sbAuthBtn').className = isGuest ? 'btn btn-gold btn-sm' : 'btn btn-crimson btn-sm';
+
+    const panitiaLabel = document.getElementById('panitiaNavLabel');
+    if (panitiaLabel) panitiaLabel.style.display = isGuest ? 'none' : 'block';
+
+    document.querySelectorAll('[data-roles]').forEach(btn => {
+      const allowed = btn.getAttribute('data-roles').split(',');
+      btn.style.display = allowed.includes(currentUser.role) ? 'flex' : 'none';
+    });
+
+    const heroActions = document.getElementById('heroFinanceActions');
+    if (heroActions) heroActions.style.display = canManage ? 'flex' : 'none';
+
+    const readonlyNotice = document.getElementById('roleReadonlyNotice');
+    if (readonlyNotice) readonlyNotice.style.display = (!isGuest && !canManage) ? 'flex' : 'none';
+
+    const formCarryover = document.getElementById('formCarryover');
+    if (formCarryover) formCarryover.style.display = canManage ? 'flex' : 'none';
+
+    const cardFormIncome = document.getElementById('cardFormIncome');
+    if (cardFormIncome) cardFormIncome.style.display = canManage ? 'block' : 'none';
+
+    const cardFormExpense = document.getElementById('cardFormExpense');
+    if (cardFormExpense) cardFormExpense.style.display = canManage ? 'block' : 'none';
+
+    const cardManageUrls = document.getElementById('cardManageUrls');
+    if (cardManageUrls) cardManageUrls.style.display = canManage ? 'block' : 'none';
+
+    const btnResetDemo = document.getElementById('btnResetDemo');
+    if (btnResetDemo) btnResetDemo.style.display = isAdmin ? 'inline-flex' : 'none';
+
+    // Pengaturan visibilitas form PIN berdasarkan peran
+    const formAdminPin = document.getElementById('formAdminChangePin');
+    const formSelfPin = document.getElementById('formSelfChangePin');
+    const pinLockedInfo = document.getElementById('pinLockedInfo');
+    const pinScopeBadge = document.getElementById('pinRoleScopeBadge');
+
+    if (formAdminPin) formAdminPin.style.display = isAdmin ? 'block' : 'none';
+    if (formSelfPin) formSelfPin.style.display = isBendahara ? 'block' : 'none';
+    if (pinLockedInfo) pinLockedInfo.style.display = (!isAdmin && !isBendahara) ? 'block' : 'none';
+
+    if (pinScopeBadge) {
+      if (isAdmin) pinScopeBadge.textContent = 'Admin: Ubah Semua PIN';
+      else if (isBendahara) pinScopeBadge.textContent = 'Bendahara: Ubah PIN Sendiri';
+      else pinScopeBadge.textContent = 'Mode Lihat';
+    }
+
+    updateGasStatusBadge();
+    renderAll();
+  }
+
+  // ==================== FORMATTERS & HELPERS ====================
+  function formatRp(num) {
+    return 'Rp ' + (Number(num) || 0).toLocaleString('id-ID');
+  }
+
+  function formatDateID(isoDate) {
+    if (!isoDate) return '-';
+    const parts = isoDate.split('-');
+    if (parts.length !== 3) return isoDate;
+    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+    return `${parts[2]} ${months[parseInt(parts[1], 10) - 1]} ${parts[0]}`;
+  }
+
+  function getNowTimestamp() {
+    const now = new Date();
+    const pad = n => String(n).padStart(2, '0');
+    return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}`;
+  }
+
+  function getTodayISO() {
+    const now = new Date();
+    const pad = n => String(n).padStart(2, '0');
+    return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+  }
+
+  function setTodayDates() {
+    const today = getTodayISO();
+    const incDate = document.getElementById('incDate');
+    const expDate = document.getElementById('expDate');
+    if (incDate && !incDate.value) incDate.value = today;
+    if (expDate && !expDate.value) expDate.value = today;
+  }
+
+  function showToast(msg) {
+    const el = document.getElementById('toastBox');
+    el.textContent = msg;
+    el.classList.add('show');
+    setTimeout(() => el.classList.remove('show'), 2700);
+  }
+
+  function copyText(text, label) {
+    navigator.clipboard.writeText(text).then(() => {
+      showToast(`${label} berhasil disalin!`);
+    }).catch(() => {
+      showToast(`Tersalin: ${text}`);
+    });
+  }
+
+  function addLog(type, desc) {
+    const entry = {
+      time: getNowTimestamp(),
+      user: currentUser ? currentUser.name : 'Sistem',
+      role: currentUser ? currentUser.roleLabel : '-',
+      type,
+      desc
+    };
+    appData.logs.unshift(entry);
+    if (appData.logs.length > 80) appData.logs.pop();
+    saveData();
+    pushToGoogleSheets({ action: 'ADD_LOG', data: entry });
+  }
+
+  // ==================== NAVIGATION ====================
+  const TAB_TITLES = {
+    'donasi-tamu': 'Portal Donasi & Konfirmasi WhatsApp',
+    'daftar-donatur': 'Daftar Donatur & Transparansi Kas',
+    'aset': 'Galeri Undangan, Gambar & Jadwal Acara',
+    'dashboard': 'Dashboard Keuangan Panitia',
+    'penerimaan': 'Kas Awal & Verifikasi Penerimaan',
+    'pengeluaran': 'Pengeluaran Anggaran Panitia',
+    'laporan': 'Laporan Mingguan & Cetak LPJ',
+    'log': 'Keamanan PIN, Sheet & Pengaturan'
+  };
+
+  const PANITIA_ONLY_TABS = new Set(['dashboard', 'penerimaan', 'pengeluaran', 'laporan', 'log']);
+
+  function switchTab(tabId) {
+    if (PANITIA_ONLY_TABS.has(tabId) && (!currentUser || currentUser.role === 'tamu')) {
+      showToast('Silakan login panitia terlebih dahulu');
+      handleAuthButtonClick();
+      return;
+    }
+
+    document.querySelectorAll('.tab-section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-item, .bnav-btn').forEach(b => b.classList.remove('active'));
+
+    const target = document.getElementById('tab-' + tabId);
+    if (target) target.classList.add('active');
+
+    document.querySelectorAll(`[data-tab="${tabId}"]`).forEach(b => b.classList.add('active'));
+    document.getElementById('pageTitle').textContent = TAB_TITLES[tabId] || 'ADM-HAUL 2027';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // ==================== PORTAL DONASI TAMU & WA ====================
+  function handleGuestDonationSubmit(e) {
+    e.preventDefault();
+    const name = document.getElementById('guestDonorName').value.trim();
+    const origin = document.getElementById('guestDonorOrigin').value.trim();
+    const amount = Number(document.getElementById('guestDonorAmount').value);
+    const ref = document.getElementById('guestDonorRef').value.trim();
+    const note = document.getElementById('guestDonorNote').value.trim();
+
+    if (!name || amount < 1000) return;
+
+    const newItem = {
+      id: 'INC-' + String(Date.now()).slice(-4),
+      date: getTodayISO(),
+      donor: name,
+      amount: amount,
+      method: 'Transfer DANA Bendahara',
+      ref: ref,
+      note: origin + (note ? ` • Doa: ${note}` : ''),
+      status: 'Menunggu Verifikasi',
+      createdBy: 'Portal Umum'
+    };
+
+    appData.incomes.unshift(newItem);
+    addLog('create', `Konfirmasi donasi umum dari ${name} (${origin}) sebesar ${formatRp(amount)}`);
+    saveData();
+    pushToGoogleSheets({ action: 'ADD_INCOME', data: newItem });
+    renderAll();
+
+    lastGuestWaMessage =
+`Assalamu'alaikum Wr. Wb.
+*KONFIRMASI TRANSFER DONASI HAUL AKBAR 2027*
+Musholla Darul Muttaqien II / KH. Bahri Bin Pandak - Tanjung Atap
+
+• *Nama Donatur:* ${name}
+• *Asal / Alamat:* ${origin}
+• *Nominal Transfer:* ${formatRp(amount)}
+• *Tujuan:* DANA Bendahara (0812-8572-7242 a.n. Asmidah)
+• *Info Pengirim:* ${ref}${note ? `\n• *Doa / Niat:* ${note}` : ''}
+
+Mohon izin melampirkan foto bukti transfer di bawah ini untuk diverifikasi Bendahara. Terima kasih.
+Wassalamu'alaikum Wr. Wb.`;
+
+    document.getElementById('waMessagePreview').textContent = lastGuestWaMessage;
+    document.getElementById('waConfirmPanel').style.display = 'block';
+    ['waCardAdmin', 'waCardKetua', 'waCardBendahara'].forEach(id => {
+      document.getElementById(id).classList.remove('sent');
+    });
+
+    showToast('Data dicatat! Silakan kirim WA ke pengurus.');
+  }
+
+  function sendGuestWaTo(phone, cardId, roleName) {
+    if (!lastGuestWaMessage) return;
+    document.getElementById(cardId).classList.add('sent');
+    const url = `https://wa.me/${phone}?text=${encodeURIComponent(lastGuestWaMessage)}`;
+    window.open(url, '_blank');
+    showToast(`Membuka WhatsApp ${roleName}...`);
+  }
+
+  function copyGuestWaMessage() {
+    if (!lastGuestWaMessage) return;
+    copyText(lastGuestWaMessage, 'Teks konfirmasi donasi');
+  }
+
+  function resetGuestForm() {
+    document.getElementById('formGuestDonation').reset();
+    document.getElementById('waConfirmPanel').style.display = 'none';
+    lastGuestWaMessage = '';
+  }
+
+  function shareInfoDonasiWA() {
+    const { carryover, verifiedIncome } = getTotals();
+    const msg =
+`Assalamu'alaikum Wr. Wb.
+*INFO INFAQ & DONASI HAUL AKBAR 2027*
+Al Arifbillah As-Sayyid Umar Baginda Sari Ke-427 & Al Arifbillah As-Syeikh KH. Bahri bin Pandak Tauhid Ke-29
+
+🗓 *Hari/Tgl:* Ahad, 10 Januari 2027 / 02 Sya'ban 1448 H
+📍 *Tempat:* Halaman Musholla Darul Muttaqien II / KH. Bahri Bin Pandak, Desa Tanjung Atap
+
+Bagi jamaah yang ingin berpartisipasi menyalurkan infaq/shodaqoh dapat melalui:
+• *DANA Bendahara:* 0812-8572-7242 (a.n. Ibu Asmidah)
+• *Bank BRI:* 5645-0101-6618-533 (a.n. Asmidah)
+
+*Total Dana Terhimpun Saat Ini:* ${formatRp(carryover + verifiedIncome)}
+Terima kasih.`;
+
+    window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+  }
+
+  // ==================== KAS AWAL & TRANSAKSI PANITIA ====================
+  function handleSaveCarryover(e) {
+    e.preventDefault();
+    if (!currentUser.canManageFinance) return;
+    const amt = Number(document.getElementById('inputCarryoverAmount').value) || 0;
+    const note = document.getElementById('inputCarryoverNote').value.trim() || 'Sisa saldo kas kepanitiaan Haul tahun lalu';
+    appData.carryover = { amount: amt, note };
+    addLog('verify', `Memperbarui Kas Awal Sisa Dana Tahun Lalu menjadi ${formatRp(amt)}`);
+    saveData();
+    pushToGoogleSheets({
+      action: 'UPDATE_CARRYOVER',
+      amount: amt,
+      note,
+      time: getNowTimestamp(),
+      user: currentUser.name
+    });
+    renderAll();
+    showToast('Saldo sisa tahun lalu disimpan!');
+  }
+
+  function toggleDanaFields() {
+    const method = document.getElementById('incMethod').value;
+    const refGroup = document.getElementById('danaSenderGroup');
+    refGroup.style.opacity = method.includes('Tunai') ? '0.65' : '1';
+  }
+
+  function handleAddIncome(e) {
+    e.preventDefault();
+    if (!currentUser.canManageFinance) return;
+
+    const date = document.getElementById('incDate').value;
+    const donor = document.getElementById('incDonor').value.trim();
+    const amount = Number(document.getElementById('incAmount').value);
+    const method = document.getElementById('incMethod').value;
+    const ref = document.getElementById('incRef').value.trim();
+    const note = document.getElementById('incNote').value.trim();
+
+    if (!donor || amount <= 0) return;
+
+    const newItem = {
+      id: 'INC-' + String(Date.now()).slice(-4),
+      date,
+      donor,
+      amount,
+      method,
+      ref: ref || (method.includes('Tunai') ? 'Tunai Langsung' : 'Menunggu Bukti'),
+      note,
+      status: 'Terverifikasi',
+      createdBy: currentUser.name
+    };
+
+    appData.incomes.unshift(newItem);
+    addLog('create', `Mencatat penerimaan ${formatRp(amount)} dari ${donor} (${method})`);
+    saveData();
+    pushToGoogleSheets({ action: 'ADD_INCOME', data: newItem });
+    document.getElementById('formIncome').reset();
+    setTodayDates();
+    renderAll();
+    showToast('Penerimaan berhasil disimpan!');
+  }
+
+  function verifyIncome(id) {
+    if (!currentUser.canManageFinance) return;
+    const item = appData.incomes.find(x => x.id === id);
+    if (!item) return;
+    item.status = 'Terverifikasi';
+    addLog('verify', `Memverifikasi transfer dari ${item.donor} (${formatRp(item.amount)})`);
+    saveData();
+    pushToGoogleSheets({ action: 'VERIFY_INCOME', id });
+    renderAll();
+    showToast('Transfer DANA berhasil diverifikasi!');
+  }
+
+  function deleteIncome(id) {
+    if (!currentUser.canManageFinance) return;
+    const item = appData.incomes.find(x => x.id === id);
+    if (!item) return;
+    if (!confirm(`Hapus data penerimaan dari "${item.donor}" sebesar ${formatRp(item.amount)}?`)) return;
+    appData.incomes = appData.incomes.filter(x => x.id !== id);
+    addLog('delete', `Menghapus penerimaan dari ${item.donor} (${formatRp(item.amount)})`);
+    saveData();
+    renderAll();
+    showToast('Data penerimaan dihapus');
+  }
+
+  function handleAddExpense(e) {
+    e.preventDefault();
+    if (!currentUser.canManageFinance) return;
+
+    const date = document.getElementById('expDate').value;
+    const category = document.getElementById('expCategory').value;
+    const title = document.getElementById('expTitle').value.trim();
+    const amount = Number(document.getElementById('expAmount').value);
+    const source = document.getElementById('expSource').value;
+    const pic = document.getElementById('expPic').value.trim();
+
+    if (!title || amount <= 0) return;
+
+    const newItem = {
+      id: 'EXP-' + String(Date.now()).slice(-4),
+      date,
+      category,
+      title,
+      amount,
+      source,
+      pic: pic || '-',
+      createdBy: currentUser.name
+    };
+
+    appData.expenses.unshift(newItem);
+    addLog('create', `Mencatat pengeluaran ${formatRp(amount)} (${category}: ${title})`);
+    saveData();
+    pushToGoogleSheets({ action: 'ADD_EXPENSE', data: newItem });
+    document.getElementById('formExpense').reset();
+    setTodayDates();
+    renderAll();
+    showToast('Pengeluaran berhasil dicatat!');
+  }
+
+  function deleteExpense(id) {
+    if (!currentUser.canManageFinance) return;
+    const item = appData.expenses.find(x => x.id === id);
+    if (!item) return;
+    if (!confirm(`Hapus catatan pengeluaran "${item.title}" sebesar ${formatRp(item.amount)}?`)) return;
+    appData.expenses = appData.expenses.filter(x => x.id !== id);
+    addLog('delete', `Menghapus pengeluaran "${item.title}" (${formatRp(item.amount)})`);
+    saveData();
+    renderAll();
+    showToast('Data pengeluaran dihapus');
+  }
+
+  function saveResourceUrl(idx) {
+    if (!currentUser.canManageFinance) return;
+    const titleVal = document.getElementById(`urlTitle_${idx}`).value.trim();
+    const descVal = document.getElementById(`urlDesc_${idx}`).value.trim();
+    const linkVal = document.getElementById(`urlLink_${idx}`).value.trim();
+    if (!titleVal || !linkVal) return;
+
+    appData.resourceUrls[idx].title = titleVal;
+    appData.resourceUrls[idx].desc = descVal;
+    appData.resourceUrls[idx].url = linkVal;
+
+    addLog('verify', `Memperbarui tautan URL "${titleVal}"`);
+    saveData();
+    renderAll();
+    showToast('Tautan URL berhasil diperbarui!');
+  }
+
+  // ==================== CALCULATIONS & RENDERERS ====================
+  function getTotals() {
+    const carryover = Number(appData.carryover?.amount) || 0;
+    const verifiedList = appData.incomes.filter(i => i.status === 'Terverifikasi');
+    const pendingList = appData.incomes.filter(i => i.status !== 'Terverifikasi');
+
+    const verifiedIncome = verifiedList.reduce((sum, i) => sum + Number(i.amount), 0);
+    const pendingIncome = pendingList.reduce((sum, i) => sum + Number(i.amount), 0);
+    const totalExpense = appData.expenses.reduce((sum, e) => sum + Number(e.amount), 0);
+    const totalAvailable = carryover + verifiedIncome;
+    const balance = totalAvailable - totalExpense;
+
+    return {
+      carryover,
+      verifiedIncome,
+      verifiedCount: verifiedList.length,
+      pendingIncome,
+      pendingCount: pendingList.length,
+      totalExpense,
+      expenseCount: appData.expenses.length,
+      totalAvailable,
+      balance
+    };
+  }
+
+  function renderAll() {
+    const t = getTotals();
+
+    document.getElementById('guestPublicTotal').textContent = formatRp(t.totalAvailable);
+    document.getElementById('pubCarryover').textContent = formatRp(t.carryover);
+    document.getElementById('pubVerifiedIncome').textContent = formatRp(t.verifiedIncome);
+    document.getElementById('pubVerifiedCount').textContent = `${t.verifiedCount} donatur terverifikasi`;
+    document.getElementById('pubPendingIncome').textContent = formatRp(t.pendingIncome);
+    document.getElementById('pubPendingCount').textContent = `${t.pendingCount} transfer antrean`;
+    document.getElementById('pubGrandTotal').textContent = formatRp(t.totalAvailable);
+
+    document.getElementById('statCarryover').textContent = formatRp(t.carryover);
+    document.getElementById('statIncome').textContent = formatRp(t.verifiedIncome);
+    document.getElementById('statIncomeCount').textContent = `${t.verifiedCount} donatur terverifikasi`;
+    document.getElementById('statExpense').textContent = formatRp(t.totalExpense);
+    document.getElementById('statExpenseCount').textContent = `${t.expenseCount} transaksi belanja`;
+    document.getElementById('statBalance').textContent = formatRp(t.balance);
+    document.getElementById('statPending').textContent = formatRp(t.pendingIncome);
+    document.getElementById('statPendingCount').textContent = `${t.pendingCount} transfer perlu dicek`;
+
+    document.getElementById('badgeCarryoverVal').textContent = formatRp(t.carryover);
+    document.getElementById('carryoverNoteDisplay').textContent = appData.carryover?.note || 'Saldo sisa kas tahun lalu.';
+    document.getElementById('inputCarryoverAmount').value = t.carryover;
+    document.getElementById('inputCarryoverNote').value = appData.carryover?.note || '';
+
+    document.getElementById('badgeTotalIncome').textContent = `Total Donasi Sah: ${formatRp(t.verifiedIncome)}`;
+    document.getElementById('badgeTotalExpense').textContent = `Total: ${formatRp(t.totalExpense)}`;
+
+    document.getElementById('repCarryover').textContent = formatRp(t.carryover);
+    document.getElementById('repIncome').textContent = formatRp(t.verifiedIncome);
+    document.getElementById('repExpense').textContent = formatRp(t.totalExpense);
+    document.getElementById('repBalance').textContent = formatRp(t.balance);
+
+    renderPublicDonorTable();
+    renderGalleryAndUrls();
+    renderDashboardBars(t.totalExpense);
+    renderIncomeTable();
+    renderExpenseTable();
+    renderReports();
+    renderLogs();
+  }
+
+  function renderPublicDonorTable() {
+    const q = (document.getElementById('searchPublicDonor')?.value || '').toLowerCase();
+    const st = document.getElementById('filterPublicStatus')?.value || 'ALL';
+
+    const filtered = appData.incomes.filter(i => {
+      const matchQ = i.donor.toLowerCase().includes(q) || (i.note || '').toLowerCase().includes(q);
+      const matchSt = st === 'ALL' || i.status === st;
+      return matchQ && matchSt;
+    });
+
+    const tbody = document.getElementById('tbodyPublicDonors');
+    if (!tbody) return;
+
+    if (filtered.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding:24px; color:var(--text-muted);">Belum ada data donatur yang sesuai pencarian.</td></tr>`;
+      return;
+    }
+
+    tbody.innerHTML = filtered.map((item, idx) => {
+      const isVer = item.status === 'Terverifikasi';
+      const channelShort = item.method.includes('DANA') ? 'DANA Bendahara' : (item.method.includes('BRI') ? 'Bank BRI' : 'Tunai');
+      return `
+        <tr>
+          <td><strong>${idx + 1}</strong></td>
+          <td>${formatDateID(item.date)}</td>
+          <td><strong>${item.donor}</strong></td>
+          <td style="color:var(--text-muted);">${item.note || '-'}</td>
+          <td><span class="badge badge-method">${channelShort}</span></td>
+          <td style="font-weight:800; color:var(--emerald);">${formatRp(item.amount)}</td>
+          <td><span class="badge ${isVer ? 'badge-verified' : 'badge-pending'}">${isVer ? 'Terverifikasi' : 'Menunggu Cek'}</span></td>
+        </tr>
+      `;
+    }).join('');
+  }
+
+  function renderGalleryAndUrls() {
+    const galleryEl = document.getElementById('driveGalleryContainer');
+    const container = document.getElementById('urlAssetsContainer');
+    const editor = document.getElementById('urlEditorList');
+    const gallery = appData.galleryImages && appData.galleryImages.length > 0 ? appData.galleryImages : INITIAL_GALLERY_IMAGES;
+    const urls = appData.resourceUrls || [];
+
+    if (galleryEl) {
+      galleryEl.innerHTML = gallery.map(g => {
+        const thumbUrl = getDriveThumbUrl(g.driveUrl);
+        return `
+          <div class="gallery-card">
+            <div class="gallery-img-wrap" onclick="openImageModal('${g.title.replace(/'/g, "\\'")}', '${thumbUrl}', '${g.driveUrl}')">
+              <img src="${thumbUrl}" alt="${g.title}" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+              <div style="display:none; width:100%; height:100%; align-items:center; justify-content:center; padding:14px; text-align:center; font-size:12px; color:var(--text-muted);">
+                Klik tombol Buka Drive untuk melihat gambar langsung
+              </div>
+            </div>
+            <div class="gallery-body">
+              <span class="badge badge-cat" style="align-self:flex-start;">${g.tag}</span>
+              <div style="font-weight:800; font-size:13.5px; color:var(--primary-dark);">${g.title}</div>
+              <div style="display:flex; gap:6px; margin-top:4px;">
+                <button type="button" class="btn btn-primary btn-sm" style="flex:1;" onclick="openImageModal('${g.title.replace(/'/g, "\\'")}', '${thumbUrl}', '${g.driveUrl}')">Perbesar</button>
+                <a href="${g.driveUrl}" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Buka Drive</a>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    if (container) {
+      container.innerHTML = urls.map(item => `
+        <div class="url-asset-card">
+          <div>
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
+              <div class="url-icon-box">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+              </div>
+              <span class="badge badge-cat">${item.category}</span>
+            </div>
+            <h4 style="font-size:15px; font-weight:800; color:var(--primary-dark); margin-bottom:6px;">${item.title}</h4>
+            <p style="font-size:12.5px; color:var(--text-muted); margin-bottom:10px;">${item.desc}</p>
+            <div class="url-link-preview">${item.url}</div>
+          </div>
+          <div style="display:flex; gap:8px; margin-top:4px;">
+            <a href="${item.url}" target="_blank" rel="noopener" class="btn btn-primary btn-sm" style="flex:1;">Buka Tautan</a>
+            <button type="button" class="btn btn-outline btn-sm" onclick="copyText('${item.url}', 'Tautan ${item.category}')">Salin URL</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    if (editor) {
+      editor.innerHTML = urls.map((item, idx) => `
+        <div style="padding:12px; border:1px solid var(--border-color); border-radius:10px; background:var(--bg-main);">
+          <div style="font-size:11px; font-weight:800; color:var(--accent-gold); margin-bottom:6px;">${item.category}</div>
+          <div class="form-grid" style="margin-bottom:8px;">
+            <input type="text" id="urlTitle_${idx}" value="${item.title}" placeholder="Judul Tautan">
+            <input type="url" id="urlLink_${idx}" value="${item.url}" placeholder="https://...">
+            <input type="text" id="urlDesc_${idx}" value="${item.desc}" placeholder="Deskripsi singkat" class="full">
+          </div>
+          <button type="button" class="btn btn-emerald btn-sm" onclick="saveResourceUrl(${idx})">Simpan Perubahan URL</button>
+        </div>
+      `).join('');
+    }
+  }
+
+  function renderDashboardBars(totalExpense) {
+    const container = document.getElementById('dashboardCatBars');
+    container.innerHTML = EXPENSE_CATEGORIES.map(cat => {
+      const sum = appData.expenses.filter(e => e.category === cat).reduce((s, e) => s + Number(e.amount), 0);
+      const pct = totalExpense > 0 ? Math.round((sum / totalExpense) * 100) : 0;
+      return `
+        <div class="cat-bar-item">
+          <div class="cat-bar-top">
+            <span>${cat}</span>
+            <span>${formatRp(sum)} (${pct}%)</span>
+          </div>
+          <div class="cat-bar-track">
+            <div class="cat-bar-fill" style="width:${pct}%"></div>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function renderIncomeTable() {
+    const q = document.getElementById('searchIncome').value.toLowerCase();
+    const st = document.getElementById('filterIncomeStatus').value;
+    const mt = document.getElementById('filterIncomeMethod').value;
+    const canManage = Boolean(currentUser && currentUser.canManageFinance);
+
+    document.querySelectorAll('.col-finance-action').forEach(el => {
+      el.style.display = canManage ? '' : 'none';
+    });
+
+    const filtered = appData.incomes.filter(i => {
+      const matchQ = i.donor.toLowerCase().includes(q) || (i.note || '').toLowerCase().includes(q) || (i.ref || '').toLowerCase().includes(q);
+      const matchSt = st === 'ALL' || i.status === st;
+      const matchMt = mt === 'ALL' || i.method === mt;
+      return matchQ && matchSt && matchMt;
+    });
+
+    const tbody = document.getElementById('tbodyIncome');
+    if (filtered.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding:20px; color:var(--text-muted);">Belum ada data penerimaan sesuai filter.</td></tr>`;
+      return;
+    }
+
+    tbody.innerHTML = filtered.map(item => {
+      const isVerified = item.status === 'Terverifikasi';
+      return `
+        <tr>
+          <td>${formatDateID(item.date)}</td>
+          <td>
+            <strong>${item.donor}</strong>
+            ${item.note ? `<div style="font-size:11.5px; color:var(--text-muted);">${item.note}</div>` : ''}
+          </td>
+          <td>
+            <span class="badge badge-method">${item.method}</span>
+            <div style="font-size:11.5px; color:var(--text-muted); margin-top:2px;">${item.ref || '-'}</div>
+          </td>
+          <td style="font-weight:800; color:var(--emerald);">${formatRp(item.amount)}</td>
+          <td>
+            <span class="badge ${isVerified ? 'badge-verified' : 'badge-pending'}">
+              ${isVerified ? 'Sah / Terverifikasi' : 'Menunggu Cek'}
+            </span>
+          </td>
+          <td style="font-size:12px;">${item.createdBy}</td>
+          ${canManage ? `
+          <td>
+            <div style="display:flex; gap:5px; flex-wrap:wrap;">
+              ${!isVerified ? `<button class="btn btn-emerald btn-sm" onclick="verifyIncome('${item.id}')">Verifikasi</button>` : ''}
+              <button class="btn btn-crimson btn-sm" onclick="deleteIncome('${item.id}')">Hapus</button>
+            </div>
+          </td>` : ''}
+        </tr>
+      `;
+    }).join('');
+  }
+
+  function renderExpenseTable() {
+    const q = document.getElementById('searchExpense').value.toLowerCase();
+    const cat = document.getElementById('filterExpenseCat').value;
+    const canManage = Boolean(currentUser && currentUser.canManageFinance);
+
+    const filtered = appData.expenses.filter(e => {
+      const matchQ = e.title.toLowerCase().includes(q) || (e.pic || '').toLowerCase().includes(q);
+      const matchCat = cat === 'ALL' || e.category === cat;
+      return matchQ && matchCat;
+    });
+
+    const tbody = document.getElementById('tbodyExpense');
+    if (filtered.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding:20px; color:var(--text-muted);">Belum ada data pengeluaran sesuai filter.</td></tr>`;
+      return;
+    }
+
+    tbody.innerHTML = filtered.map(item => `
+      <tr>
+        <td>${formatDateID(item.date)}</td>
+        <td><span class="badge badge-cat">${item.category}</span></td>
+        <td><strong>${item.title}</strong></td>
+        <td>
+          <div style="font-size:12px; font-weight:600;">${item.source}</div>
+          <div style="font-size:11px; color:var(--text-muted);">PJ: ${item.pic || '-'}</div>
+        </td>
+        <td style="font-weight:800; color:var(--crimson);">${formatRp(item.amount)}</td>
+        <td style="font-size:12px;">${item.createdBy}</td>
+        ${canManage ? `
+        <td>
+          <button class="btn btn-crimson btn-sm" onclick="deleteExpense('${item.id}')">Hapus</button>
+        </td>` : ''}
+      </tr>
+    `).join('');
+  }
+
+  function getWeeklyBreakdown() {
+    let runningBalance = Number(appData.carryover?.amount) || 0;
+    const today = getTodayISO();
+
+    return WEEKLY_SCHEDULE.map(w => {
+      const startBalance = runningBalance;
+      const weekIncomes = appData.incomes.filter(i => i.status === 'Terverifikasi' && i.date >= w.start && i.date <= w.end);
+      const weekExpenses = appData.expenses.filter(e => e.date >= w.start && e.date <= w.end);
+
+      const sumIn = weekIncomes.reduce((s, i) => s + Number(i.amount), 0);
+      const sumOut = weekExpenses.reduce((s, e) => s + Number(e.amount), 0);
+      const endBalance = startBalance + sumIn - sumOut;
+      runningBalance = endBalance;
+
+      const isCurrent = today >= w.start && today <= w.end;
+      const hasActivity = sumIn > 0 || sumOut > 0;
+
+      return { ...w, startBalance, sumIn, sumOut, endBalance, isCurrent, hasActivity };
+    });
+  }
+
+  function renderReports() {
+    const t = getTotals();
+    const viewMode = document.getElementById('filterWeeklyView')?.value || 'ALL';
+    const weeklyData = getWeeklyBreakdown();
+
+    const filteredWeeks = viewMode === 'ACTIVE'
+      ? weeklyData.filter(w => w.isCurrent || w.hasActivity)
+      : weeklyData;
+
+    document.getElementById('tbodyWeeklyReport').innerHTML = filteredWeeks.map(w => `
+      <tr style="${w.isCurrent ? 'background:var(--blue-bg);' : ''}">
+        <td>
+          <strong>Pekan ${w.weekNo}</strong>
+          ${w.isCurrent ? '<div><span class="badge badge-week-active">Pekan Berjalan</span></div>' : ''}
+        </td>
+        <td>
+          <div style="font-weight:700;">${w.label}</div>
+          <div style="font-size:11.5px; color:var(--text-muted);">${formatDateID(w.start)} s.d. ${formatDateID(w.end)} • <em>${w.reportNight}</em></div>
+        </td>
+        <td>${formatRp(w.startBalance)}</td>
+        <td style="color:var(--emerald); font-weight:700;">${w.sumIn > 0 ? '+ ' + formatRp(w.sumIn) : '-'}</td>
+        <td style="color:var(--crimson); font-weight:700;">${w.sumOut > 0 ? '- ' + formatRp(w.sumOut) : '-'}</td>
+        <td style="font-weight:800; color:var(--primary-dark);">${formatRp(w.endBalance)}</td>
+        <td class="no-print">
+          <button class="btn btn-wa btn-sm" onclick="shareSpecificWeekWA(${w.weekNo})">Kirim WA</button>
+        </td>
+      </tr>
+    `).join('');
+
+    document.getElementById('tbodyReportCat').innerHTML = EXPENSE_CATEGORIES.map((cat, idx) => {
+      const items = appData.expenses.filter(e => e.category === cat);
+      const sum = items.reduce((s, e) => s + Number(e.amount), 0);
+      const pct = t.totalExpense > 0 ? ((sum / t.totalExpense) * 100).toFixed(1) : '0.0';
+      return `
+        <tr>
+          <td>${idx + 1}</td>
+          <td><strong>${cat}</strong></td>
+          <td>${items.length} item</td>
+          <td style="font-weight:700;">${formatRp(sum)}</td>
+          <td>${pct}%</td>
+        </tr>
+      `;
+    }).join('');
+
+    const ledgerRows = [];
+    if (t.carryover > 0) {
+      ledgerRows.push({
+        date: '2026-12-01',
+        desc: `Saldo Awal: Sisa Dana Tahun Lalu (${appData.carryover.note || '-'})`,
+        meta: 'Kas Awal Panitia',
+        inAmt: t.carryover,
+        outAmt: 0
+      });
+    }
+
+    appData.incomes.filter(i => i.status === 'Terverifikasi').forEach(i => {
+      ledgerRows.push({
+        date: i.date,
+        desc: `Donasi: ${i.donor}${i.note ? ' (' + i.note + ')' : ''}`,
+        meta: i.method,
+        inAmt: Number(i.amount),
+        outAmt: 0
+      });
+    });
+
+    appData.expenses.forEach(e => {
+      ledgerRows.push({
+        date: e.date,
+        desc: e.title,
+        meta: e.category,
+        inAmt: 0,
+        outAmt: Number(e.amount)
+      });
+    });
+
+    ledgerRows.sort((a, b) => a.date.localeCompare(b.date));
+
+    let running = 0;
+    const tbodyLedger = document.getElementById('tbodyLedger');
+    if (ledgerRows.length === 0) {
+      tbodyLedger.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:18px;">Belum ada transaksi tercatat.</td></tr>`;
+    } else {
+      tbodyLedger.innerHTML = ledgerRows.map(r => {
+        running += (r.inAmt - r.outAmt);
+        return `
+          <tr>
+            <td>${formatDateID(r.date)}</td>
+            <td>${r.desc}</td>
+            <td><span style="font-size:11.5px;">${r.meta}</span></td>
+            <td style="color:var(--emerald); font-weight:700;">${r.inAmt ? formatRp(r.inAmt) : '-'}</td>
+            <td style="color:var(--crimson); font-weight:700;">${r.outAmt ? formatRp(r.outAmt) : '-'}</td>
+            <td style="font-weight:800;">${formatRp(running)}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+  }
+
+  function shareSpecificWeekWA(weekNo) {
+    const weeklyData = getWeeklyBreakdown();
+    const w = weeklyData.find(x => x.weekNo === weekNo);
+    const t = getTotals();
+    if (!w) return;
+
+    const msg =
+`Assalamu'alaikum Wr. Wb.
+*LAPORAN KEUANGAN MINGGUAN PANITIA HAUL AKBAR 2027*
+Musholla Darul Muttaqien II / KH. Bahri Bin Pandak - Tanjung Atap
+
+📅 *Periode:* ${w.label} (${formatDateID(w.start)} s.d. ${formatDateID(w.end)})
+🕰 *Evaluasi:* ${w.reportNight}
+
+• *Saldo Awal Pekan:* ${formatRp(w.startBalance)}
+• *Pemasukan Sah Pekan Ini:* + ${formatRp(w.sumIn)}
+• *Pengeluaran Pekan Ini:* - ${formatRp(w.sumOut)}
+• *Saldo Kas Akhir Pekan:* *${formatRp(w.endBalance)}*
+
+*(Catatan: Sisa Dana Tahun Lalu ${formatRp(t.carryover)} | Antrean DANA belum verifikasi: ${formatRp(t.pendingIncome)})*
+Dilaporkan oleh Bendahara Panitia (Ibu Asmidah). Terima kasih.`;
+
+    window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+  }
+
+  function shareWeeklySummaryWA() {
+    const weeklyData = getWeeklyBreakdown();
+    const currentWeek = weeklyData.find(w => w.isCurrent) || weeklyData[0];
+    shareSpecificWeekWA(currentWeek.weekNo);
+  }
+
+  function renderLogs() {
+    const container = document.getElementById('activityLogList');
+    if (appData.logs.length === 0) {
+      container.innerHTML = `<p style="color:var(--text-muted);">Belum ada aktivitas tercatat.</p>`;
+      return;
+    }
+    container.innerHTML = appData.logs.map(l => `
+      <div class="log-item">
+        <span class="log-dot ${l.type}"></span>
+        <div>
+          <div style="font-weight:700; font-size:13px;">${l.desc}</div>
+          <div style="font-size:11.5px; color:var(--text-muted);">${l.time} • Oleh: <strong>${l.user}</strong></div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  // ==================== EXPORT & BACKUP ====================
+  function exportCSV() {
+    const t = getTotals();
+    let csv = 'Tipe,Tanggal,Uraian,Kategori/Metode,Nominal Masuk,Nominal Keluar,Status/PJ\n';
+    csv += `Kas Awal,2026-12-01,"Sisa Dana Tahun Lalu - ${appData.carryover.note || ''}",Saldo Awal,${t.carryover},0,Sah\n`;
+    appData.incomes.forEach(i => {
+      csv += `Pemasukan,${i.date},"${i.donor.replace(/"/g, '""')}","${i.method}",${i.amount},0,${i.status}\n`;
+    });
+    appData.expenses.forEach(e => {
+      csv += `Pengeluaran,${e.date},"${e.title.replace(/"/g, '""')}","${e.category}",0,${e.amount},"${e.pic || '-'}"\n`;
+    });
+
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `Laporan-Keuangan-Haul-2027_${getTodayISO()}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast('File CSV berhasil diunduh!');
+  }
+
+  function exportBackupJSON() {
+    if (!currentUser || !currentUser.canManageFinance) {
+      showToast('Akses ditolak');
+      return;
+    }
+    const blob = new Blob([JSON.stringify(appData, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `Backup-ADM-HAUL-2027_${getTodayISO()}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast('Backup JSON diunduh!');
+  }
+
+  function importBackupJSON(e) {
+    if (!currentUser.canManageFinance) {
+      alert('Hanya Bendahara atau Admin yang dapat memulihkan database.');
+      return;
+    }
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(evt) {
+      try {
+        const parsed = JSON.parse(evt.target.result);
+        if (parsed && Array.isArray(parsed.incomes) && Array.isArray(parsed.expenses)) {
+          appData = parsed;
+          if (!appData.carryover) appData.carryover = { amount: 0, note: '' };
+          if (!appData.resourceUrls) appData.resourceUrls = DEFAULT_DATA.resourceUrls;
+          if (!appData.galleryImages) appData.galleryImages = INITIAL_GALLERY_IMAGES;
+          addLog('verify', 'Memulihkan data sistem dari file backup JSON');
+          saveData();
+          renderAll();
+          showToast('Data berhasil dipulihkan!');
+        } else {
+          alert('Format file JSON tidak valid.');
+        }
+      } catch (err) {
+        alert('Gagal membaca file backup.');
+      }
+    };
+    reader.readAsText(file);
+  }
+
+  function resetToInitialData() {
+    if (currentUser.role !== 'admin') return;
+    if (!confirm('Reset seluruh data transaksi kembali ke data awal?')) return;
+    appData = JSON.parse(JSON.stringify(DEFAULT_DATA));
+    saveData();
+    renderAll();
+    showToast('Data dikembalikan ke pengaturan awal');
+  }
+
+  // ==================== INIT ====================
+  window.addEventListener('DOMContentLoaded', async () => {
+    await initPinStore();
+    initTheme();
+    setTodayDates();
+    applyRoleUI();
+    updateLockoutUI();
+
+    if (currentUser.role !== 'tamu') {
+      switchTab('dashboard');
+    } else {
+      switchTab('donasi-tamu');
+    }
+    syncFromGoogleSheets(false);
+  });
+</script>
+</body>
+</html>
