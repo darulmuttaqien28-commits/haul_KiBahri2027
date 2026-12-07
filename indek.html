@@ -564,7 +564,7 @@
       <div class="topbar-controls">
         <button type="button" class="sync-pill" onclick="syncFromGoogleSheets(true)" title="Klik untuk sinkronisasi ulang dari Google Sheets">
           <span class="sync-dot" id="syncDot"></span>
-          <span id="syncText">Lokal</span>
+          <span id="syncText">Memuat...</span>
         </button>
         <button type="button" class="theme-toggle-btn" onclick="toggleTheme()" title="Ganti nuansa warna tampilan">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
@@ -1247,7 +1247,7 @@
 <div class="card" id="cardGasConfig" style="border-left: 5px solid var(--emerald);">
           <div class="card-header">
             <div class="card-title">Koneksi Database Google Sheets (Web App URL)</div>
-            <span class="badge badge-verified" id="gasStatusBadge">Belum Terhubung</span>
+            <span class="badge badge-verified" id="gasStatusBadge">Terhubung Sheet</span>
           </div>
           <p style="font-size:12.5px; color:var(--text-muted); margin-bottom:10px;">
             Tempelkan <strong>URL Web App</strong> hasil <em>Deploy</em> dari Google Apps Script di bawah ini agar seluruh data donasi dan kas tersinkronisasi otomatis antar-perangkat panitia.
@@ -1279,7 +1279,7 @@
               Pulihkan dari File Backup
               <input type="file" accept=".json" style="display:none;" onchange="importBackupJSON(event)">
             </label>
-            <button class="btn btn-crimson btn-sm" id="btnResetDemo" onclick="resetToInitialData()">Reset Data ke Awal</button>
+            <button class="btn btn-crimson btn-sm" id="btnResetDemo" onclick="resetToInitialData()">Muat Ulang dari Sheet</button>
           </div>
         </div>
 
@@ -1419,66 +1419,67 @@
     }
   ];
 
-  const STORAGE_KEY = 'adm_haul_2027_v4_secure';
-  const PIN_HASH_KEY = 'adm_haul_2027_pin_hashes_v1';
-  const AUTH_GUARD_KEY = 'adm_haul_2027_auth_guard_v1';
-  const SESSION_KEY = 'adm_haul_2027_session_v4';
-  const THEME_KEY = 'adm_haul_2027_theme';
-  const GAS_URL_KEY = 'adm_haul_2027_gas_url';
-  const DEFAULT_GAS_WEB_APP_URL = 'DEFAULT_GAS_WEB_APP_UR'https://script.google.com/macros/s/AKfycbw1_4ECifJjkJ_w9ZBtFwsYrZ_6VmIU55uCodqbUZo6JuR_ueYFALMpku47jZFsFOcD/exec';
+  // ==================== ARSITEKTUR CLOUD-FIRST (GOOGLE SHEETS SINGLE SOURCE OF TRUTH) ====================
+  const LEGACY_LOCAL_KEYS = [
+    'adm_haul_2027_v4_secure',
+    'adm_haul_2027_pin_hashes_v1',
+    'adm_haul_2027_auth_guard_v1',
+    'adm_haul_2027_gas_url',
+    'adm_haul_2027_theme'
+  ];
+  const SESSION_KEY = 'adm_haul_2027_session_v5';
+  const DEFAULT_GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxDqmTAhleQQ8mAgYyGE_4KREBIGYn0hYYInI5m2m3lYADoNPpVM79thXKdBBPNAgE/exec';
 
-  const DEFAULT_DATA = {
-    carryover: {
-      amount: 3250000,
-      note: 'Sisa saldo kas kepanitiaan Haul Akbar tahun sebelumnya yang diserahkan ke Bendahara (Ibu Asmidah)'
-    },
-    incomes: [
-      { id: 'INC-001', date: '2026-12-03', donor: 'Keluarga Besar H. Abdul Rahman', amount: 1500000, method: 'Transfer DANA Bendahara', ref: 'DANA 0812-8572-7242 (Ref #9104)', note: 'Desa Tanjung Atap', status: 'Terverifikasi', createdBy: 'Asmidah (Bendahara)' },
-      { id: 'INC-002', date: '2026-12-05', donor: 'Hamba Allah (Palembang)', amount: 750000, method: 'Transfer BRI Bendahara', ref: 'BRI 5645-0101-6618-533', note: 'Infaq Konsumsi Haul 2027', status: 'Terverifikasi', createdBy: 'Asmidah (Bendahara)' },
-      { id: 'INC-003', date: '2026-12-06', donor: 'Jamaah Pengajian Musholla Darul Muttaqien II', amount: 1200000, method: 'Tunai (Langsung ke Panitia)', ref: 'Kotak Amal / Tunai', note: 'Kolekte Malam Jumat', status: 'Terverifikasi', createdBy: 'Asmidah (Bendahara)' },
-      { id: 'INC-004', date: '2026-12-06', donor: 'Sdr. Hendra Wijaya', amount: 300000, method: 'Transfer DANA Bendahara', ref: 'DANA a.n. Hendra W.', note: 'Tanjung Batu - Konfirmasi WA', status: 'Menunggu Verifikasi', createdBy: 'Portal Tamu' }
-    ],
-    expenses: [
-      { id: 'EXP-001', date: '2026-12-04', category: 'Percetakan Undangan, Baliho & ATK', title: 'Cetak 300 lembar undangan resmi & 2 spanduk utama', amount: 650000, source: 'Kas Tunai Bendahara', pic: 'Ahmad Roihan / Nota #01', createdBy: 'Asmidah (Bendahara)' },
-      { id: 'EXP-002', date: '2026-12-06', category: 'Kebersihan, Keamanan & Perlengkapan Makam', title: 'Pembelian cat tembok, kuas & perlengkapan gotong royong area makam', amount: 480000, source: 'Saldo DANA Bendahara', pic: 'Ramdani / Nota #02', createdBy: 'Asmidah (Bendahara)' }
-    ],
-    galleryImages: INITIAL_GALLERY_IMAGES,
-    resourceUrls: [
-      {
-        id: 'URL-01',
-        category: 'UNDANGAN RESMI',
-        title: 'E-Undangan & Poster Peringatan Haul Akbar 2027',
-        desc: 'Undangan digital resmi Peringatan Haul Akbar ke-427 & ke-29 (Ahad, 10 Januari 2027).',
-        url: 'https://drive.google.com/file/d/16QV032Q7SCzNc98WgC-w9X5TxaniGquC/view?usp=drive_link'
-      },
-      {
-        id: 'URL-02',
-        category: 'JADWAL & RUNDOWN',
-        title: 'Susunan Acara & Jadwal Pelaksanaan Haul',
-        desc: 'Rincian jadwal pembukaan, pembacaan Yasin & Tahlil, manaqib, hingga mauidhoh hasanah.',
-        url: 'https://darulmuttaqien.my.id/susunan-acara-haul-2027'
-      },
-      {
-        id: 'URL-03',
-        category: 'LOKASI & RUTE',
-        title: 'Peta Lokasi Musholla Darul Muttaqien II (Google Maps)',
-        desc: 'Titik lokasi acara di Desa Tanjung Atap, Kec. Tanjung Batu, Kab. Ogan Ilir.',
-        url: 'https://maps.google.com/?q=Desa+Tanjung+Atap+Tanjung+Batu+Ogan+Ilir'
-      }
-    ],
-    logs: [
-      { time: '2026-12-06 18:10', user: 'Portal Tamu', role: 'Tamu', type: 'create', desc: 'Konfirmasi transfer DANA Rp 300.000 dari Sdr. Hendra Wijaya (Menunggu verifikasi)' },
-      { time: '2026-12-04 14:20', user: 'Asmidah (Bendahara)', role: 'Bendahara', type: 'create', desc: 'Mencatat pengeluaran cetak undangan & spanduk Rp 650.000' },
-      { time: '2026-12-01 08:00', user: 'Asmidah (Bendahara)', role: 'Bendahara', type: 'verify', desc: 'Menetapkan Kas Awal Sisa Dana Tahun Lalu sebesar Rp 3.250.000' }
-    ]
-  };
+  function purgeLegacyLocalStorage() {
+    try {
+      LEGACY_LOCAL_KEYS.forEach(k => localStorage.removeItem(k));
+    } catch (e) {}
+  }
 
-  let appData = loadData();
+  function createEmptyAppData() {
+    return {
+      carryover: { amount: 0, note: '' },
+      incomes: [],
+      expenses: [],
+      galleryImages: INITIAL_GALLERY_IMAGES,
+      resourceUrls: [
+        {
+          id: 'URL-01',
+          category: 'UNDANGAN RESMI',
+          title: 'E-Undangan & Poster Peringatan Haul Akbar 2027',
+          desc: 'Undangan digital resmi Peringatan Haul Akbar ke-427 & ke-29 (Ahad, 10 Januari 2027).',
+          url: 'https://drive.google.com/file/d/16QV032Q7SCzNc98WgC-w9X5TxaniGquC/view?usp=drive_link'
+        },
+        {
+          id: 'URL-02',
+          category: 'JADWAL & RUNDOWN',
+          title: 'Susunan Acara & Jadwal Pelaksanaan Haul',
+          desc: 'Rincian jadwal pembukaan, pembacaan Yasin & Tahlil, manaqib, hingga mauidhoh hasanah.',
+          url: 'https://darulmuttaqien.my.id/susunan-acara-haul-2027'
+        },
+        {
+          id: 'URL-03',
+          category: 'LOKASI & RUTE',
+          title: 'Peta Lokasi Musholla Darul Muttaqien II (Google Maps)',
+          desc: 'Titik lokasi acara di Desa Tanjung Atap, Kec. Tanjung Batu, Kab. Ogan Ilir.',
+          url: 'https://maps.google.com/?q=Desa+Tanjung+Atap+Tanjung+Batu+Ogan+Ilir'
+        }
+      ],
+      logs: []
+    };
+  }
+
+  // State murni di memori (RAM) — seluruh data transaksi & PIN bersumber dari Google Sheets
+  let appData = createEmptyAppData();
+  let gasWebAppUrl = DEFAULT_GAS_WEB_APP_URL;
   let pinHashes = {};
-  let authGuard = loadAuthGuard();
+  let pinsLoadedFromCloud = false;
+  let authGuard = { failedAttempts: 0, lockUntil: 0 };
   let currentUser = loadSession() || GUEST_PROFILE;
   let lastGuestWaMessage = '';
   let lockoutTimerInterval = null;
+  let currentTheme = 'emerald';
+  let isSyncing = false;
 
   // Hash SHA-256 (dengan fallback deterministik bila konteks non-HTTPS lokal)
   async function hashPin(pin) {
@@ -1499,42 +1500,16 @@
     return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(16);
   }
 
-  async function initPinStore() {
-    try {
-      const raw = localStorage.getItem(PIN_HASH_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        if (parsed && parsed.admin && parsed.bendahara && parsed.ketua && parsed.anggota) {
-          pinHashes = parsed;
-          return;
-        }
-      }
-    } catch (e) {}
-
+  async function buildDefaultPinHashes() {
     const initial = {};
     for (const roleKey of Object.keys(DEFAULT_PLAIN_PINS)) {
       initial[roleKey] = await hashPin(DEFAULT_PLAIN_PINS[roleKey]);
     }
-    pinHashes = initial;
-    localStorage.setItem(PIN_HASH_KEY, JSON.stringify(pinHashes));
-  }
-
-  function loadAuthGuard() {
-    try {
-      const raw = localStorage.getItem(AUTH_GUARD_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        return {
-          failedAttempts: Number(parsed.failedAttempts) || 0,
-          lockUntil: Number(parsed.lockUntil) || 0
-        };
-      }
-    } catch (e) {}
-    return { failedAttempts: 0, lockUntil: 0 };
+    return initial;
   }
 
   function saveAuthGuard() {
-    localStorage.setItem(AUTH_GUARD_KEY, JSON.stringify(authGuard));
+    // Disimpan di memori sesi aktif (tidak memakai localStorage)
   }
 
   function validatePinFormat(pin) {
@@ -1581,7 +1556,6 @@
             lockoutTimerInterval = null;
             authGuard.failedAttempts = 0;
             authGuard.lockUntil = 0;
-            saveAuthGuard();
             updateLockoutUI();
           } else {
             updateLockoutUI();
@@ -1631,12 +1605,20 @@
       return;
     }
 
-    pinHashes[targetRole] = await hashPin(newPin);
-    localStorage.setItem(PIN_HASH_KEY, JSON.stringify(pinHashes));
+    const newHash = await hashPin(newPin);
+    pinHashes[targetRole] = newHash;
+
+    await pushToGoogleSheets({
+      action: 'UPDATE_PIN',
+      role: targetRole,
+      pinHash: newHash,
+      time: getNowTimestamp(),
+      updatedBy: currentUser.name
+    });
 
     document.getElementById('formAdminChangePin').reset();
-    addLog('verify', `Admin mengubah PIN akses untuk peran "${targetRole.toUpperCase()}"`);
-    showToast(`PIN untuk peran ${targetRole.toUpperCase()} berhasil diperbarui!`);
+    addLog('verify', `Admin mengubah PIN akses untuk peran "${targetRole.toUpperCase()}" di Google Sheets`);
+    showToast(`PIN untuk peran ${targetRole.toUpperCase()} disimpan ke Sheet!`);
   }
 
   async function handleSelfPinChange(e) {
@@ -1666,17 +1648,25 @@
       return;
     }
 
-    pinHashes.bendahara = await hashPin(newPin);
-    localStorage.setItem(PIN_HASH_KEY, JSON.stringify(pinHashes));
+    const newHash = await hashPin(newPin);
+    pinHashes.bendahara = newHash;
+
+    await pushToGoogleSheets({
+      action: 'UPDATE_PIN',
+      role: 'bendahara',
+      pinHash: newHash,
+      time: getNowTimestamp(),
+      updatedBy: currentUser.name
+    });
 
     document.getElementById('formSelfChangePin').reset();
-    addLog('verify', 'Bendahara memperbarui PIN akses miliknya sendiri');
-    showToast('PIN Bendahara berhasil diperbarui!');
+    addLog('verify', 'Bendahara memperbarui PIN akses miliknya di Google Sheets');
+    showToast('PIN Bendahara disimpan ke Sheet!');
   }
 
-  // ==================== GOOGLE SHEETS SYNC ====================
+  // ==================== GOOGLE SHEETS SYNC (SINGLE SOURCE OF TRUTH) ====================
   function getGasUrl() {
-    return (localStorage.getItem(GAS_URL_KEY) || DEFAULT_GAS_WEB_APP_URL || '').trim();
+    return (gasWebAppUrl || DEFAULT_GAS_WEB_APP_URL || '').trim();
   }
 
   function saveGasWebAppUrl() {
@@ -1685,13 +1675,13 @@
       return;
     }
     const val = document.getElementById('inputGasWebAppUrl').value.trim();
-    localStorage.setItem(GAS_URL_KEY, val);
+    gasWebAppUrl = val || DEFAULT_GAS_WEB_APP_URL;
     updateGasStatusBadge();
-    showToast('URL Web App Google Sheets disimpan!');
-    if (val) syncFromGoogleSheets(true);
+    showToast('Endpoint Web App aktif untuk sesi ini!');
+    if (gasWebAppUrl) syncFromGoogleSheets(true);
   }
 
-  function updateGasStatusBadge() {
+  function updateGasStatusBadge(state = null) {
     const url = getGasUrl();
     const badge = document.getElementById('gasStatusBadge');
     const dot = document.getElementById('syncDot');
@@ -1699,108 +1689,156 @@
     const input = document.getElementById('inputGasWebAppUrl');
     if (input && input.value !== url) input.value = url;
 
+    if (state === 'syncing') {
+      if (dot) dot.className = 'sync-dot syncing';
+      if (text) text.textContent = 'Memuat Sheet...';
+      return;
+    }
+
+    if (state === 'error') {
+      if (badge) { badge.textContent = 'Gagal Koneksi Sheet'; badge.className = 'badge badge-pending'; }
+      if (dot) dot.className = 'sync-dot';
+      if (text) text.textContent = 'Koneksi Gagal';
+      return;
+    }
+
     if (url && url.startsWith('https://script.google.com/')) {
-      if (badge) { badge.textContent = 'Terhubung Sheet'; badge.className = 'badge badge-verified'; }
-      if (dot) { dot.className = 'sync-dot online'; }
-      if (text) { text.textContent = 'Sheet Aktif'; }
+      if (badge) { badge.textContent = 'Terhubung Sheet (Live)'; badge.className = 'badge badge-verified'; }
+      if (dot) dot.className = 'sync-dot online';
+      if (text) text.textContent = 'Sheet Live';
     } else {
-      if (badge) { badge.textContent = 'Mode Lokal'; badge.className = 'badge badge-pending'; }
-      if (dot) { dot.className = 'sync-dot'; }
-      if (text) { text.textContent = 'Lokal'; }
+      if (badge) { badge.textContent = 'URL Belum Diatur'; badge.className = 'badge badge-pending'; }
+      if (dot) dot.className = 'sync-dot';
+      if (text) text.textContent = 'Offline';
     }
   }
 
   async function syncFromGoogleSheets(notify = false) {
     const url = getGasUrl();
-    updateGasStatusBadge();
     if (!url || !url.startsWith('https://script.google.com/')) {
-      if (notify) showToast('Masukkan URL Web App Google Sheets terlebih dahulu');
-      return;
+      updateGasStatusBadge('error');
+      if (notify) showToast('URL Web App Google Sheets belum valid');
+      return false;
     }
 
-    const dot = document.getElementById('syncDot');
-    const text = document.getElementById('syncText');
-    if (dot) dot.className = 'sync-dot syncing';
-    if (text) text.textContent = 'Sinkron...';
+    if (isSyncing) return false;
+    isSyncing = true;
+    updateGasStatusBadge('syncing');
 
     try {
-      const res = await fetch(url);
+      const fetchUrl = `${url}${url.includes('?') ? '&' : '?'}_ts=${Date.now()}`;
+      const res = await fetch(fetchUrl, { cache: 'no-store' });
       const result = await res.json();
+
       if (result.status === 'success') {
-        if (result.carryover && result.carryover.Nominal_Sisa_Lalu !== undefined) {
-          appData.carryover.amount = Number(result.carryover.Nominal_Sisa_Lalu) || 0;
-          if (result.carryover.Keterangan) appData.carryover.note = result.carryover.Keterangan;
+        // 1. Carryover (selalu timpa dari Sheet)
+        appData.carryover = {
+          amount: Number(result.carryover?.Nominal_Sisa_Lalu) || 0,
+          note: result.carryover?.Keterangan || ''
+        };
+
+        // 2. Incomes (selalu timpa penuh dari Sheet, termasuk saat kosong [])
+        appData.incomes = Array.isArray(result.incomes)
+          ? result.incomes.map(r => ({
+              id: String(r.ID || ''),
+              date: String(r.Tanggal || '').slice(0, 10),
+              donor: r.Nama_Donatur || '',
+              amount: Number(r.Nominal) || 0,
+              method: r.Metode_Penerimaan || '',
+              ref: r.Referensi_Pengirim || '',
+              note: r.Alamat_Keterangan || '',
+              status: r.Status_Verifikasi || 'Menunggu Verifikasi',
+              createdBy: r.Petugas_Input || ''
+            })).reverse()
+          : [];
+
+        // 3. Expenses (selalu timpa penuh dari Sheet, termasuk saat kosong [])
+        appData.expenses = Array.isArray(result.expenses)
+          ? result.expenses.map(r => ({
+              id: String(r.ID || ''),
+              date: String(r.Tanggal || '').slice(0, 10),
+              category: r.Kategori || '',
+              title: r.Uraian_Belanja || '',
+              amount: Number(r.Nominal) || 0,
+              source: r.Sumber_Dana || '',
+              pic: r.Penanggung_Jawab_Nota || '',
+              createdBy: r.Petugas_Input || ''
+            })).reverse()
+          : [];
+
+        // 4. Logs (selalu timpa penuh dari Sheet)
+        appData.logs = Array.isArray(result.logs)
+          ? result.logs.map(l => ({
+              time: String(l.Waktu || ''),
+              user: l.Petugas || 'Sistem',
+              role: l.Peran || '-',
+              type: l.Tipe || 'verify',
+              desc: l.Keterangan || ''
+            })).reverse()
+          : [];
+
+        // 5. PIN Hashes dari Sheet (atau inisialisasi ke Sheet bila sheet pins masih kosong)
+        const defaultHashes = await buildDefaultPinHashes();
+        const remotePins = result.pins || {};
+        const hasRemotePins = remotePins.admin && remotePins.bendahara && remotePins.ketua && remotePins.anggota;
+
+        if (hasRemotePins) {
+          pinHashes = {
+            admin: remotePins.admin,
+            bendahara: remotePins.bendahara,
+            ketua: remotePins.ketua,
+            anggota: remotePins.anggota
+          };
+          pinsLoadedFromCloud = true;
+        } else {
+          pinHashes = defaultHashes;
+          pinsLoadedFromCloud = true;
+          pushToGoogleSheets({
+            action: 'INIT_PINS',
+            pins: defaultHashes,
+            time: getNowTimestamp()
+          });
         }
-        if (Array.isArray(result.incomes) && result.incomes.length > 0) {
-          appData.incomes = result.incomes.map(r => ({
-            id: r.ID,
-            date: String(r.Tanggal || '').slice(0, 10),
-            donor: r.Nama_Donatur,
-            amount: Number(r.Nominal) || 0,
-            method: r.Metode_Penerimaan,
-            ref: r.Referensi_Pengirim,
-            note: r.Alamat_Keterangan,
-            status: r.Status_Verifikasi,
-            createdBy: r.Petugas_Input
-          })).reverse();
-        }
-        if (Array.isArray(result.expenses) && result.expenses.length > 0) {
-          appData.expenses = result.expenses.map(r => ({
-            id: r.ID,
-            date: String(r.Tanggal || '').slice(0, 10),
-            category: r.Kategori,
-            title: r.Uraian_Belanja,
-            amount: Number(r.Nominal) || 0,
-            source: r.Sumber_Dana,
-            pic: r.Penanggung_Jawab_Nota,
-            createdBy: r.Petugas_Input
-          })).reverse();
-        }
-        saveData();
+
         renderAll();
-        if (dot) dot.className = 'sync-dot online';
-        if (text) text.textContent = 'Sheet Aktif';
+        updateGasStatusBadge('online');
         if (notify) showToast('Data berhasil disinkronkan dari Google Sheets!');
+        return true;
+      } else {
+        throw new Error(result.message || 'Respons server tidak valid');
       }
     } catch (err) {
       console.warn('Sync GET gagal:', err);
-      if (dot) dot.className = 'sync-dot';
-      if (text) text.textContent = 'Lokal';
-      if (notify) showToast('Gagal menarik data Sheet (cek izin Web App)');
+      if (!pinsLoadedFromCloud) {
+        pinHashes = await buildDefaultPinHashes();
+      }
+      updateGasStatusBadge('error');
+      if (notify) showToast('Gagal menarik data dari Google Sheets');
+      return false;
+    } finally {
+      isSyncing = false;
     }
   }
 
   async function pushToGoogleSheets(payload) {
     const url = getGasUrl();
-    if (!url || !url.startsWith('https://script.google.com/')) return;
+    if (!url || !url.startsWith('https://script.google.com/')) return false;
     try {
       await fetch(url, {
         method: 'POST',
         mode: 'no-cors',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify(payload)
       });
+      return true;
     } catch (err) {
       console.warn('Sync POST gagal:', err);
+      return false;
     }
   }
 
-  function loadData() {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        if (!parsed.carryover) parsed.carryover = { amount: 0, note: '' };
-        if (!parsed.resourceUrls) parsed.resourceUrls = DEFAULT_DATA.resourceUrls;
-        if (!parsed.galleryImages || parsed.galleryImages.length === 0) parsed.galleryImages = INITIAL_GALLERY_IMAGES;
-        return parsed;
-      }
-    } catch (e) {}
-    return JSON.parse(JSON.stringify(DEFAULT_DATA));
-  }
-
   function saveData() {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+    // Tidak menyimpan data transaksi ke localStorage agar tidak terjadi inkonsistensi antar-perangkat
   }
 
   function loadSession() {
@@ -1814,18 +1852,15 @@
     sessionStorage.setItem(SESSION_KEY, JSON.stringify(user));
   }
 
-  // ==================== THEME SWITCHER ====================
+  // ==================== THEME SWITCHER (TANPA LOCALSTORAGE) ====================
   function initTheme() {
-    const savedTheme = localStorage.getItem(THEME_KEY) || 'emerald';
-    applyTheme(savedTheme);
+    applyTheme(currentTheme);
   }
 
   function toggleTheme() {
-    const current = document.documentElement.getAttribute('data-theme') || 'emerald';
-    const next = current === 'emerald' ? 'bronze' : 'emerald';
-    applyTheme(next);
-    localStorage.setItem(THEME_KEY, next);
-    showToast(next === 'emerald' ? 'Tampilan: Royal Emerald & Gold' : 'Tampilan: Warm Parchment & Bronze');
+    currentTheme = currentTheme === 'emerald' ? 'bronze' : 'emerald';
+    applyTheme(currentTheme);
+    showToast(currentTheme === 'emerald' ? 'Tampilan: Royal Emerald & Gold' : 'Tampilan: Warm Parchment & Bronze');
   }
 
   function applyTheme(theme) {
@@ -2259,9 +2294,9 @@ Terima kasih.`;
     if (!confirm(`Hapus data penerimaan dari "${item.donor}" sebesar ${formatRp(item.amount)}?`)) return;
     appData.incomes = appData.incomes.filter(x => x.id !== id);
     addLog('delete', `Menghapus penerimaan dari ${item.donor} (${formatRp(item.amount)})`);
-    saveData();
+    pushToGoogleSheets({ action: 'DELETE_INCOME', id });
     renderAll();
-    showToast('Data penerimaan dihapus');
+    showToast('Data penerimaan dihapus dari Sheet');
   }
 
   function handleAddExpense(e) {
@@ -2305,9 +2340,9 @@ Terima kasih.`;
     if (!confirm(`Hapus catatan pengeluaran "${item.title}" sebesar ${formatRp(item.amount)}?`)) return;
     appData.expenses = appData.expenses.filter(x => x.id !== id);
     addLog('delete', `Menghapus pengeluaran "${item.title}" (${formatRp(item.amount)})`);
-    saveData();
+    pushToGoogleSheets({ action: 'DELETE_EXPENSE', id });
     renderAll();
-    showToast('Data pengeluaran dihapus');
+    showToast('Data pengeluaran dihapus dari Sheet');
   }
 
   function saveResourceUrl(idx) {
@@ -2824,13 +2859,13 @@ Dilaporkan oleh Bendahara Panitia (Ibu Asmidah). Terima kasih.`;
         const parsed = JSON.parse(evt.target.result);
         if (parsed && Array.isArray(parsed.incomes) && Array.isArray(parsed.expenses)) {
           appData = parsed;
+          const defaults = createEmptyAppData();
           if (!appData.carryover) appData.carryover = { amount: 0, note: '' };
-          if (!appData.resourceUrls) appData.resourceUrls = DEFAULT_DATA.resourceUrls;
+          if (!appData.resourceUrls) appData.resourceUrls = defaults.resourceUrls;
           if (!appData.galleryImages) appData.galleryImages = INITIAL_GALLERY_IMAGES;
-          addLog('verify', 'Memulihkan data sistem dari file backup JSON');
-          saveData();
+          addLog('verify', 'Memuat pratinjau file backup JSON di sesi aktif');
           renderAll();
-          showToast('Data berhasil dipulihkan!');
+          showToast('Data backup dimuat!');
         } else {
           alert('Format file JSON tidak valid.');
         }
@@ -2843,16 +2878,17 @@ Dilaporkan oleh Bendahara Panitia (Ibu Asmidah). Terima kasih.`;
 
   function resetToInitialData() {
     if (currentUser.role !== 'admin') return;
-    if (!confirm('Reset seluruh data transaksi kembali ke data awal?')) return;
-    appData = JSON.parse(JSON.stringify(DEFAULT_DATA));
-    saveData();
+    if (!confirm('Muat ulang seluruh data langsung dari Google Sheets (menghapus state sementara di memori)?')) return;
+    purgeLegacyLocalStorage();
+    appData = createEmptyAppData();
     renderAll();
-    showToast('Data dikembalikan ke pengaturan awal');
+    syncFromGoogleSheets(true);
   }
 
   // ==================== INIT ====================
   window.addEventListener('DOMContentLoaded', async () => {
-    await initPinStore();
+    purgeLegacyLocalStorage();
+    pinHashes = await buildDefaultPinHashes();
     initTheme();
     setTodayDates();
     applyRoleUI();
@@ -2863,7 +2899,7 @@ Dilaporkan oleh Bendahara Panitia (Ibu Asmidah). Terima kasih.`;
     } else {
       switchTab('donasi-tamu');
     }
-    syncFromGoogleSheets(false);
+    await syncFromGoogleSheets(false);
   });
 </script>
 </body>
