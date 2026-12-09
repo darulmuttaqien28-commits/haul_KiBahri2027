@@ -444,6 +444,101 @@
     .print-only { display: block !important; }
   }
   .print-only { display: none; }
+
+  /* ==================== HALAMAN UNDANGAN RESMI, RUNDOWN & VIDEO ==================== */
+  .invitation-card {
+    background: linear-gradient(180deg, var(--bg-card) 0%, var(--accent-gold-soft) 100%);
+    border: 2px solid var(--accent-gold);
+    border-radius: var(--radius-lg);
+    padding: 26px 22px;
+    text-align: center;
+    box-shadow: var(--shadow-md);
+    margin-bottom: 18px;
+  }
+  .invitation-arabic {
+    font-size: 16px;
+    font-weight: 800;
+    font-style: italic;
+    color: var(--primary-dark);
+    margin-bottom: 6px;
+  }
+  .invitation-highlight {
+    background: var(--hero-gradient);
+    color: #FFFFFF;
+    border: 1.5px solid var(--accent-gold-bright);
+    border-radius: 14px;
+    padding: 16px 18px;
+    margin: 16px auto;
+    max-width: 720px;
+  }
+  .invitation-highlight h4 {
+    color: var(--accent-gold-bright);
+    font-size: 16.5px;
+    font-weight: 800;
+    line-height: 1.45;
+  }
+  .invitation-meta-box {
+    background: var(--bg-card);
+    border: 1.5px solid var(--accent-gold);
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin: 14px auto;
+    max-width: 680px;
+    font-size: 13.5px;
+    color: var(--primary-dark);
+  }
+  .invitation-sign-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    max-width: 640px;
+    margin: 20px auto 0;
+    padding-top: 14px;
+    border-top: 1px dashed var(--accent-gold);
+  }
+  .rundown-stage-badge {
+    display: inline-block;
+    background: var(--primary-dark);
+    color: var(--accent-gold-bright);
+    border: 1px solid var(--accent-gold);
+    padding: 5px 14px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    margin-bottom: 10px;
+  }
+  .rundown-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .rundown-step {
+    background: var(--bg-soft);
+    border-left: 4px solid var(--accent-gold);
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--primary-dark);
+  }
+  .video-wrapper {
+    position: relative;
+    width: 100%;
+    padding-bottom: 56.25%;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1.5px solid var(--accent-gold);
+    background: #000;
+    box-shadow: var(--shadow-sm);
+  }
+  .video-wrapper iframe {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    border: 0;
+  }
 </style>
 </head>
 <body>
@@ -511,6 +606,10 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
         Beri Donasi & Konfirmasi
       </button>
+      <button class="nav-item" data-tab="undangan-acara" data-roles="admin,bendahara,ketua,anggota,tamu" onclick="switchTab('undangan-acara')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        Undangan & Susunan Acara
+      </button>
       <button class="nav-item" data-tab="daftar-donatur" data-roles="admin,bendahara,ketua,anggota,tamu" onclick="switchTab('daftar-donatur')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
         Daftar Donatur Publik
@@ -564,7 +663,7 @@
       <div class="topbar-controls">
         <button type="button" class="sync-pill" onclick="syncFromGoogleSheets(true)" title="Klik untuk sinkronisasi ulang dari Google Sheets">
           <span class="sync-dot" id="syncDot"></span>
-          <span id="syncText">Lokal</span>
+          <span id="syncText">Memuat...</span>
         </button>
         <button type="button" class="theme-toggle-btn" onclick="toggleTheme()" title="Ganti nuansa warna tampilan">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
@@ -590,7 +689,8 @@
           <div style="background:rgba(255,255,255,0.1); border:1px solid var(--accent-gold-bright); padding:12px 16px; border-radius:14px; text-align:right; min-width:200px;">
             <div style="font-size:11px; color:var(--accent-gold-bright); font-weight:700;">Total Dana Sah Terhimpun</div>
             <div style="font-size:20px; font-weight:800; color:#FFF; margin:2px 0;" id="guestPublicTotal">Rp 0</div>
-            <button type="button" class="btn btn-gold btn-sm" style="width:100%; margin-top:4px;" onclick="switchTab('daftar-donatur')">Lihat Daftar Donatur</button>
+            <button type="button" class="btn btn-gold btn-sm" style="width:100%; margin-top:4px;" onclick="switchTab('undangan-acara')">Undangan & Susunan Acara</button>
+            <button type="button" class="btn btn-outline btn-sm" style="width:100%; margin-top:6px;" onclick="switchTab('daftar-donatur')">Lihat Daftar Donatur</button>
           </div>
         </div>
 
@@ -703,6 +803,127 @@
             </div>
 
             <div style="margin-top:12px; background:var(--bg-card); border:1px dashed var(--emerald); border-radius:8px; padding:10px; font-size:12px; color:var(--text-main); white-space:pre-line;" id="waMessagePreview"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB UMUM: UNDANGAN RESMI, SUSUNAN ACARA & VIDEO ==================== -->
+      <section id="tab-undangan-acara" class="tab-section">
+        <div class="invitation-card">
+          <div class="invitation-arabic">Assalamu'alaikum warohmatullahi wabarokatuh</div>
+          <div class="invitation-arabic" style="font-size:15px; color:var(--accent-gold);">Bismillahirrohmanirrohim</div>
+          <p style="max-width:720px; margin:12px auto; font-size:13.5px; color:var(--text-main);">
+            Puja dan puji syukur ke hadirat Allah Azza wa Jalla atas karunia ma'rifat dan mahabbah. Sholawat teriring salam kepada cahaya segala cahaya, rahasia segala rahasia, Junjungan Agung Sayyidina Muhammad SAW, beserta keluarganya yang suci, sahabatnya yang terpilih, serta seluruh pengikutnya hingga hari kemudian. <em>Amma ba'du.</em>
+          </p>
+          <p style="font-size:13.5px; font-weight:600; color:var(--text-muted);">Sehubungan dengan akan diadakannya acara:</p>
+
+          <div class="invitation-highlight">
+            <h4>Haul As Sayyid Umar Baginda Sari Ke - 427<br>dan<br>Haul As Syeikh KH Bahri bin Pandak Tauhid Ke - 29</h4>
+          </div>
+
+          <p style="max-width:680px; margin:10px auto; font-size:13.5px;">
+            Maka kami mengundang Bapak/Ibu/Saudara/i kaum muslimin untuk dapat hadir pada acara tersebut yang insyaallah akan dilaksanakan pada:
+          </p>
+
+          <div class="invitation-meta-box">
+            <div><strong>Hari / Tanggal:</strong> Ahad, 02 Sya'ban 1448 H / 10 Januari 2027 M</div>
+            <div style="margin-top:4px;"><strong>Waktu:</strong> 07.00 WIB s.d. selesai</div>
+            <div style="margin-top:4px;"><strong>Tempat:</strong> Halaman Musholla Darul Muttaqien II / KH. Bahri Bin Pandak, Desa Tanjung Atap, Kec. Tanjung Batu, Kab. Ogan Ilir</div>
+          </div>
+
+          <p style="max-width:680px; margin:12px auto; font-size:13.5px;">
+            Demikianlah undangan ini kami sampaikan, semoga kita semua mendapatkan taufiq dan hidayah dari Allah SWT untuk menghadiri acara tersebut. <em>Aamiin ya Robbal 'Aalamin.</em>
+          </p>
+          <div class="invitation-arabic" style="margin-top:10px;">Wassalamu'alaikum warohmatullahi wabarokatuh</div>
+
+          <div style="font-size:12.5px; font-weight:700; color:var(--text-muted); margin-top:14px;">Mengetahui,</div>
+          <div class="invitation-sign-grid">
+            <div>
+              <div style="font-size:12px; color:var(--text-muted);">Ketua Pelaksana,</div>
+              <div style="height:46px;"></div>
+              <div style="font-weight:800; color:var(--primary-dark); text-decoration:underline;">Muhammad Hasni</div>
+            </div>
+            <div>
+              <div style="font-size:12px; color:var(--text-muted);">Kepala Desa Tg Atap,</div>
+              <div style="height:46px;"></div>
+              <div style="font-weight:800; color:var(--primary-dark); text-decoration:underline;">Firmansyah, S.Sos.I</div>
+            </div>
+          </div>
+
+          <div style="margin-top:18px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+            <button type="button" class="btn btn-wa btn-sm" onclick="shareUndanganResmiWA()">Bagikan Undangan ke WhatsApp</button>
+            <button type="button" class="btn btn-gold btn-sm" onclick="switchTab('donasi-tamu')">Salurkan Infaq / Donasi</button>
+          </div>
+        </div>
+
+        <!-- SUSUNAN ACARA PERINGATAN HAUL -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Susunan Acara Peringatan Haul Akbar (Ahad, 10 Januari 2027)</div>
+          </div>
+
+          <div style="margin-bottom:20px;">
+            <span class="rundown-stage-badge">RANGKAIAN PERTAMA</span>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th style="width:140px;">Waktu</th>
+                    <th>Acara</th>
+                    <th>Tempat</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>07.00 – 07.30</strong></td>
+                    <td><strong>Ziarah Bersama</strong></td>
+                    <td>Makam KH. Bahri Bin Pandak Tauhid</td>
+                  </tr>
+                  <tr>
+                    <td><strong>08.00 – 09.30</strong></td>
+                    <td><strong>Pembacaan Maulid Simtudduror</strong> diiringi Hadro Darul Awwabien</td>
+                    <td>Tempat Utama Peringatan Haul, Halaman Musholla KH. Bahri Bin Pandak</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div>
+            <span class="rundown-stage-badge">RANGKAIAN KEDUA</span>
+            <p style="font-size:13px; font-weight:700; color:var(--primary-dark); margin-bottom:6px;">
+              Dimulai pukul 09.30 WIB s.d. selesai • Bertempat di Halaman Musholla KH. Bahri Bin Pandak Tauhid
+            </p>
+            <div class="rundown-list">
+              <div class="rundown-step">01. Pembukaan</div>
+              <div class="rundown-step">02. Sambutan</div>
+              <div class="rundown-step">03. Tilawatil Qur'an</div>
+              <div class="rundown-step">04. Pembacaan Yaasiin dan Tahlil</div>
+              <div class="rundown-step">05. Sambutan dari Keluarga dan Pembacaan Manaqib Shohibul Haul</div>
+              <div class="rundown-step">06. Taushiyah</div>
+              <div class="rundown-step">07. Do'a</div>
+              <div class="rundown-step">08. Sholat Zhuhur berjamaah</div>
+              <div class="rundown-step">09. Jamuan santap siang</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- VIDEO DOKUMENTASI & PROFIL HAUL -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Video Dokumentasi & Informasi Haul Akbar</div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <a href="https://youtu.be/U3E1EZWaC0k?si=5ekCOz6NUXhJ-cl9" target="_blank" rel="noopener" class="btn btn-crimson btn-sm">Buka di YouTube</a>
+              <button type="button" class="btn btn-outline btn-sm" onclick="copyText('https://youtu.be/U3E1EZWaC0k?si=5ekCOz6NUXhJ-cl9', 'Tautan Video YouTube')">Salin Link Video</button>
+            </div>
+          </div>
+          <div class="video-wrapper">
+            <iframe
+              src="https://www.youtube.com/embed/U3E1EZWaC0k"
+              title="Video Dokumentasi Haul Akbar 2027"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen>
+            </iframe>
           </div>
         </div>
       </section>
@@ -1247,7 +1468,7 @@
 <div class="card" id="cardGasConfig" style="border-left: 5px solid var(--emerald);">
           <div class="card-header">
             <div class="card-title">Koneksi Database Google Sheets (Web App URL)</div>
-            <span class="badge badge-verified" id="gasStatusBadge">Belum Terhubung</span>
+            <span class="badge badge-verified" id="gasStatusBadge">Terhubung Sheet</span>
           </div>
           <p style="font-size:12.5px; color:var(--text-muted); margin-bottom:10px;">
             Tempelkan <strong>URL Web App</strong> hasil <em>Deploy</em> dari Google Apps Script di bawah ini agar seluruh data donasi dan kas tersinkronisasi otomatis antar-perangkat panitia.
@@ -1279,7 +1500,7 @@
               Pulihkan dari File Backup
               <input type="file" accept=".json" style="display:none;" onchange="importBackupJSON(event)">
             </label>
-            <button class="btn btn-crimson btn-sm" id="btnResetDemo" onclick="resetToInitialData()">Reset Data ke Awal</button>
+            <button class="btn btn-crimson btn-sm" id="btnResetDemo" onclick="resetToInitialData()">Muat Ulang dari Sheet</button>
           </div>
         </div>
 
@@ -1299,6 +1520,10 @@
     <button class="bnav-btn active" data-tab="donasi-tamu" data-roles="admin,bendahara,ketua,anggota,tamu" onclick="switchTab('donasi-tamu')">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
       <span>Donasi</span>
+    </button>
+    <button class="bnav-btn" data-tab="undangan-acara" data-roles="admin,bendahara,ketua,anggota,tamu" onclick="switchTab('undangan-acara')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      <span>Undangan</span>
     </button>
     <button class="bnav-btn" data-tab="daftar-donatur" data-roles="admin,bendahara,ketua,anggota,tamu" onclick="switchTab('daftar-donatur')">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
@@ -1419,66 +1644,67 @@
     }
   ];
 
-  const STORAGE_KEY = 'adm_haul_2027_v4_secure';
-  const PIN_HASH_KEY = 'adm_haul_2027_pin_hashes_v1';
-  const AUTH_GUARD_KEY = 'adm_haul_2027_auth_guard_v1';
-  const SESSION_KEY = 'adm_haul_2027_session_v4';
-  const THEME_KEY = 'adm_haul_2027_theme';
-  const GAS_URL_KEY = 'adm_haul_2027_gas_url';
-  const DEFAULT_GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbw1_4ECifJjkJ_w9ZBtFwsYrZ_6VmIU55uCodqbUZo6JuR_ueYFALMpku47jZFsFOcD/exec';
+  // ==================== ARSITEKTUR CLOUD-FIRST (GOOGLE SHEETS SINGLE SOURCE OF TRUTH) ====================
+  const LEGACY_LOCAL_KEYS = [
+    'adm_haul_2027_v4_secure',
+    'adm_haul_2027_pin_hashes_v1',
+    'adm_haul_2027_auth_guard_v1',
+    'adm_haul_2027_gas_url',
+    'adm_haul_2027_theme'
+  ];
+  const SESSION_KEY = 'adm_haul_2027_session_v5';
+  const DEFAULT_GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxDqmTAhleQQ8mAgYyGE_4KREBIGYn0hYYInI5m2m3lYADoNPpVM79thXKdBBPNAgE/exec';
 
-  const DEFAULT_DATA = {
-    carryover: {
-      amount: 3250000,
-      note: 'Sisa saldo kas kepanitiaan Haul Akbar tahun sebelumnya yang diserahkan ke Bendahara (Ibu Asmidah)'
-    },
-    incomes: [
-      { id: 'INC-001', date: '2026-12-03', donor: 'Keluarga Besar H. Abdul Rahman', amount: 1500000, method: 'Transfer DANA Bendahara', ref: 'DANA 0812-8572-7242 (Ref #9104)', note: 'Desa Tanjung Atap', status: 'Terverifikasi', createdBy: 'Asmidah (Bendahara)' },
-      { id: 'INC-002', date: '2026-12-05', donor: 'Hamba Allah (Palembang)', amount: 750000, method: 'Transfer BRI Bendahara', ref: 'BRI 5645-0101-6618-533', note: 'Infaq Konsumsi Haul 2027', status: 'Terverifikasi', createdBy: 'Asmidah (Bendahara)' },
-      { id: 'INC-003', date: '2026-12-06', donor: 'Jamaah Pengajian Musholla Darul Muttaqien II', amount: 1200000, method: 'Tunai (Langsung ke Panitia)', ref: 'Kotak Amal / Tunai', note: 'Kolekte Malam Jumat', status: 'Terverifikasi', createdBy: 'Asmidah (Bendahara)' },
-      { id: 'INC-004', date: '2026-12-06', donor: 'Sdr. Hendra Wijaya', amount: 300000, method: 'Transfer DANA Bendahara', ref: 'DANA a.n. Hendra W.', note: 'Tanjung Batu - Konfirmasi WA', status: 'Menunggu Verifikasi', createdBy: 'Portal Tamu' }
-    ],
-    expenses: [
-      { id: 'EXP-001', date: '2026-12-04', category: 'Percetakan Undangan, Baliho & ATK', title: 'Cetak 300 lembar undangan resmi & 2 spanduk utama', amount: 650000, source: 'Kas Tunai Bendahara', pic: 'Ahmad Roihan / Nota #01', createdBy: 'Asmidah (Bendahara)' },
-      { id: 'EXP-002', date: '2026-12-06', category: 'Kebersihan, Keamanan & Perlengkapan Makam', title: 'Pembelian cat tembok, kuas & perlengkapan gotong royong area makam', amount: 480000, source: 'Saldo DANA Bendahara', pic: 'Ramdani / Nota #02', createdBy: 'Asmidah (Bendahara)' }
-    ],
-    galleryImages: INITIAL_GALLERY_IMAGES,
-    resourceUrls: [
-      {
-        id: 'URL-01',
-        category: 'UNDANGAN RESMI',
-        title: 'E-Undangan & Poster Peringatan Haul Akbar 2027',
-        desc: 'Undangan digital resmi Peringatan Haul Akbar ke-427 & ke-29 (Ahad, 10 Januari 2027).',
-        url: 'https://drive.google.com/file/d/16QV032Q7SCzNc98WgC-w9X5TxaniGquC/view?usp=drive_link'
-      },
-      {
-        id: 'URL-02',
-        category: 'JADWAL & RUNDOWN',
-        title: 'Susunan Acara & Jadwal Pelaksanaan Haul',
-        desc: 'Rincian jadwal pembukaan, pembacaan Yasin & Tahlil, manaqib, hingga mauidhoh hasanah.',
-        url: 'https://darulmuttaqien.my.id/susunan-acara-haul-2027'
-      },
-      {
-        id: 'URL-03',
-        category: 'LOKASI & RUTE',
-        title: 'Peta Lokasi Musholla Darul Muttaqien II (Google Maps)',
-        desc: 'Titik lokasi acara di Desa Tanjung Atap, Kec. Tanjung Batu, Kab. Ogan Ilir.',
-        url: 'https://maps.google.com/?q=Desa+Tanjung+Atap+Tanjung+Batu+Ogan+Ilir'
-      }
-    ],
-    logs: [
-      { time: '2026-12-06 18:10', user: 'Portal Tamu', role: 'Tamu', type: 'create', desc: 'Konfirmasi transfer DANA Rp 300.000 dari Sdr. Hendra Wijaya (Menunggu verifikasi)' },
-      { time: '2026-12-04 14:20', user: 'Asmidah (Bendahara)', role: 'Bendahara', type: 'create', desc: 'Mencatat pengeluaran cetak undangan & spanduk Rp 650.000' },
-      { time: '2026-12-01 08:00', user: 'Asmidah (Bendahara)', role: 'Bendahara', type: 'verify', desc: 'Menetapkan Kas Awal Sisa Dana Tahun Lalu sebesar Rp 3.250.000' }
-    ]
-  };
+  function purgeLegacyLocalStorage() {
+    try {
+      LEGACY_LOCAL_KEYS.forEach(k => localStorage.removeItem(k));
+    } catch (e) {}
+  }
 
-  let appData = loadData();
+  function createEmptyAppData() {
+    return {
+      carryover: { amount: 0, note: '' },
+      incomes: [],
+      expenses: [],
+      galleryImages: INITIAL_GALLERY_IMAGES,
+      resourceUrls: [
+        {
+          id: 'URL-01',
+          category: 'UNDANGAN RESMI',
+          title: 'E-Undangan & Poster Peringatan Haul Akbar 2027',
+          desc: 'Undangan digital resmi Peringatan Haul Akbar ke-427 & ke-29 (Ahad, 10 Januari 2027).',
+          url: 'https://drive.google.com/file/d/16QV032Q7SCzNc98WgC-w9X5TxaniGquC/view?usp=drive_link'
+        },
+        {
+          id: 'URL-02',
+          category: 'VIDEO HAUL AKBAR',
+          title: 'Video Dokumentasi & Profil Peringatan Haul Akbar',
+          desc: 'Tayangan resmi dokumentasi dan informasi Haul As Sayyid Umar Baginda Sari & As Syeikh KH. Bahri bin Pandak Tauhid.',
+          url: 'https://youtu.be/U3E1EZWaC0k?si=5ekCOz6NUXhJ-cl9'
+        },
+        {
+          id: 'URL-03',
+          category: 'LOKASI & RUTE',
+          title: 'Peta Lokasi Musholla Darul Muttaqien II (Google Maps)',
+          desc: 'Titik lokasi acara di Desa Tanjung Atap, Kec. Tanjung Batu, Kab. Ogan Ilir.',
+          url: 'https://maps.google.com/?q=Desa+Tanjung+Atap+Tanjung+Batu+Ogan+Ilir'
+        }
+      ],
+      logs: []
+    };
+  }
+
+  // State murni di memori (RAM) — seluruh data transaksi & PIN bersumber dari Google Sheets
+  let appData = createEmptyAppData();
+  let gasWebAppUrl = DEFAULT_GAS_WEB_APP_URL;
   let pinHashes = {};
-  let authGuard = loadAuthGuard();
+  let pinsLoadedFromCloud = false;
+  let authGuard = { failedAttempts: 0, lockUntil: 0 };
   let currentUser = loadSession() || GUEST_PROFILE;
   let lastGuestWaMessage = '';
   let lockoutTimerInterval = null;
+  let currentTheme = 'emerald';
+  let isSyncing = false;
 
   // Hash SHA-256 (dengan fallback deterministik bila konteks non-HTTPS lokal)
   async function hashPin(pin) {
@@ -1499,42 +1725,16 @@
     return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(16);
   }
 
-  async function initPinStore() {
-    try {
-      const raw = localStorage.getItem(PIN_HASH_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        if (parsed && parsed.admin && parsed.bendahara && parsed.ketua && parsed.anggota) {
-          pinHashes = parsed;
-          return;
-        }
-      }
-    } catch (e) {}
-
+  async function buildDefaultPinHashes() {
     const initial = {};
     for (const roleKey of Object.keys(DEFAULT_PLAIN_PINS)) {
       initial[roleKey] = await hashPin(DEFAULT_PLAIN_PINS[roleKey]);
     }
-    pinHashes = initial;
-    localStorage.setItem(PIN_HASH_KEY, JSON.stringify(pinHashes));
-  }
-
-  function loadAuthGuard() {
-    try {
-      const raw = localStorage.getItem(AUTH_GUARD_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        return {
-          failedAttempts: Number(parsed.failedAttempts) || 0,
-          lockUntil: Number(parsed.lockUntil) || 0
-        };
-      }
-    } catch (e) {}
-    return { failedAttempts: 0, lockUntil: 0 };
+    return initial;
   }
 
   function saveAuthGuard() {
-    localStorage.setItem(AUTH_GUARD_KEY, JSON.stringify(authGuard));
+    // Disimpan di memori sesi aktif (tidak memakai localStorage)
   }
 
   function validatePinFormat(pin) {
@@ -1581,7 +1781,6 @@
             lockoutTimerInterval = null;
             authGuard.failedAttempts = 0;
             authGuard.lockUntil = 0;
-            saveAuthGuard();
             updateLockoutUI();
           } else {
             updateLockoutUI();
@@ -1631,12 +1830,20 @@
       return;
     }
 
-    pinHashes[targetRole] = await hashPin(newPin);
-    localStorage.setItem(PIN_HASH_KEY, JSON.stringify(pinHashes));
+    const newHash = await hashPin(newPin);
+    pinHashes[targetRole] = newHash;
+
+    await pushToGoogleSheets({
+      action: 'UPDATE_PIN',
+      role: targetRole,
+      pinHash: newHash,
+      time: getNowTimestamp(),
+      updatedBy: currentUser.name
+    });
 
     document.getElementById('formAdminChangePin').reset();
-    addLog('verify', `Admin mengubah PIN akses untuk peran "${targetRole.toUpperCase()}"`);
-    showToast(`PIN untuk peran ${targetRole.toUpperCase()} berhasil diperbarui!`);
+    addLog('verify', `Admin mengubah PIN akses untuk peran "${targetRole.toUpperCase()}" di Google Sheets`);
+    showToast(`PIN untuk peran ${targetRole.toUpperCase()} disimpan ke Sheet!`);
   }
 
   async function handleSelfPinChange(e) {
@@ -1666,17 +1873,25 @@
       return;
     }
 
-    pinHashes.bendahara = await hashPin(newPin);
-    localStorage.setItem(PIN_HASH_KEY, JSON.stringify(pinHashes));
+    const newHash = await hashPin(newPin);
+    pinHashes.bendahara = newHash;
+
+    await pushToGoogleSheets({
+      action: 'UPDATE_PIN',
+      role: 'bendahara',
+      pinHash: newHash,
+      time: getNowTimestamp(),
+      updatedBy: currentUser.name
+    });
 
     document.getElementById('formSelfChangePin').reset();
-    addLog('verify', 'Bendahara memperbarui PIN akses miliknya sendiri');
-    showToast('PIN Bendahara berhasil diperbarui!');
+    addLog('verify', 'Bendahara memperbarui PIN akses miliknya di Google Sheets');
+    showToast('PIN Bendahara disimpan ke Sheet!');
   }
 
-  // ==================== GOOGLE SHEETS SYNC ====================
+  // ==================== GOOGLE SHEETS SYNC (SINGLE SOURCE OF TRUTH) ====================
   function getGasUrl() {
-    return (localStorage.getItem(GAS_URL_KEY) || DEFAULT_GAS_WEB_APP_URL || '').trim();
+    return (gasWebAppUrl || DEFAULT_GAS_WEB_APP_URL || '').trim();
   }
 
   function saveGasWebAppUrl() {
@@ -1685,13 +1900,13 @@
       return;
     }
     const val = document.getElementById('inputGasWebAppUrl').value.trim();
-    localStorage.setItem(GAS_URL_KEY, val);
+    gasWebAppUrl = val || DEFAULT_GAS_WEB_APP_URL;
     updateGasStatusBadge();
-    showToast('URL Web App Google Sheets disimpan!');
-    if (val) syncFromGoogleSheets(true);
+    showToast('Endpoint Web App aktif untuk sesi ini!');
+    if (gasWebAppUrl) syncFromGoogleSheets(true);
   }
 
-  function updateGasStatusBadge() {
+  function updateGasStatusBadge(state = null) {
     const url = getGasUrl();
     const badge = document.getElementById('gasStatusBadge');
     const dot = document.getElementById('syncDot');
@@ -1699,108 +1914,156 @@
     const input = document.getElementById('inputGasWebAppUrl');
     if (input && input.value !== url) input.value = url;
 
+    if (state === 'syncing') {
+      if (dot) dot.className = 'sync-dot syncing';
+      if (text) text.textContent = 'Memuat Sheet...';
+      return;
+    }
+
+    if (state === 'error') {
+      if (badge) { badge.textContent = 'Gagal Koneksi Sheet'; badge.className = 'badge badge-pending'; }
+      if (dot) dot.className = 'sync-dot';
+      if (text) text.textContent = 'Koneksi Gagal';
+      return;
+    }
+
     if (url && url.startsWith('https://script.google.com/')) {
-      if (badge) { badge.textContent = 'Terhubung Sheet'; badge.className = 'badge badge-verified'; }
-      if (dot) { dot.className = 'sync-dot online'; }
-      if (text) { text.textContent = 'Sheet Aktif'; }
+      if (badge) { badge.textContent = 'Terhubung Sheet (Live)'; badge.className = 'badge badge-verified'; }
+      if (dot) dot.className = 'sync-dot online';
+      if (text) text.textContent = 'Sheet Live';
     } else {
-      if (badge) { badge.textContent = 'Mode Lokal'; badge.className = 'badge badge-pending'; }
-      if (dot) { dot.className = 'sync-dot'; }
-      if (text) { text.textContent = 'Lokal'; }
+      if (badge) { badge.textContent = 'URL Belum Diatur'; badge.className = 'badge badge-pending'; }
+      if (dot) dot.className = 'sync-dot';
+      if (text) text.textContent = 'Offline';
     }
   }
 
   async function syncFromGoogleSheets(notify = false) {
     const url = getGasUrl();
-    updateGasStatusBadge();
     if (!url || !url.startsWith('https://script.google.com/')) {
-      if (notify) showToast('Masukkan URL Web App Google Sheets terlebih dahulu');
-      return;
+      updateGasStatusBadge('error');
+      if (notify) showToast('URL Web App Google Sheets belum valid');
+      return false;
     }
 
-    const dot = document.getElementById('syncDot');
-    const text = document.getElementById('syncText');
-    if (dot) dot.className = 'sync-dot syncing';
-    if (text) text.textContent = 'Sinkron...';
+    if (isSyncing) return false;
+    isSyncing = true;
+    updateGasStatusBadge('syncing');
 
     try {
-      const res = await fetch(url);
+      const fetchUrl = `${url}${url.includes('?') ? '&' : '?'}_ts=${Date.now()}`;
+      const res = await fetch(fetchUrl, { cache: 'no-store' });
       const result = await res.json();
+
       if (result.status === 'success') {
-        if (result.carryover && result.carryover.Nominal_Sisa_Lalu !== undefined) {
-          appData.carryover.amount = Number(result.carryover.Nominal_Sisa_Lalu) || 0;
-          if (result.carryover.Keterangan) appData.carryover.note = result.carryover.Keterangan;
+        // 1. Carryover (selalu timpa dari Sheet)
+        appData.carryover = {
+          amount: Number(result.carryover?.Nominal_Sisa_Lalu) || 0,
+          note: result.carryover?.Keterangan || ''
+        };
+
+        // 2. Incomes (selalu timpa penuh dari Sheet, termasuk saat kosong [])
+        appData.incomes = Array.isArray(result.incomes)
+          ? result.incomes.map(r => ({
+              id: String(r.ID || ''),
+              date: String(r.Tanggal || '').slice(0, 10),
+              donor: r.Nama_Donatur || '',
+              amount: Number(r.Nominal) || 0,
+              method: r.Metode_Penerimaan || '',
+              ref: r.Referensi_Pengirim || '',
+              note: r.Alamat_Keterangan || '',
+              status: r.Status_Verifikasi || 'Menunggu Verifikasi',
+              createdBy: r.Petugas_Input || ''
+            })).reverse()
+          : [];
+
+        // 3. Expenses (selalu timpa penuh dari Sheet, termasuk saat kosong [])
+        appData.expenses = Array.isArray(result.expenses)
+          ? result.expenses.map(r => ({
+              id: String(r.ID || ''),
+              date: String(r.Tanggal || '').slice(0, 10),
+              category: r.Kategori || '',
+              title: r.Uraian_Belanja || '',
+              amount: Number(r.Nominal) || 0,
+              source: r.Sumber_Dana || '',
+              pic: r.Penanggung_Jawab_Nota || '',
+              createdBy: r.Petugas_Input || ''
+            })).reverse()
+          : [];
+
+        // 4. Logs (selalu timpa penuh dari Sheet)
+        appData.logs = Array.isArray(result.logs)
+          ? result.logs.map(l => ({
+              time: String(l.Waktu || ''),
+              user: l.Petugas || 'Sistem',
+              role: l.Peran || '-',
+              type: l.Tipe || 'verify',
+              desc: l.Keterangan || ''
+            })).reverse()
+          : [];
+
+        // 5. PIN Hashes dari Sheet (atau inisialisasi ke Sheet bila sheet pins masih kosong)
+        const defaultHashes = await buildDefaultPinHashes();
+        const remotePins = result.pins || {};
+        const hasRemotePins = remotePins.admin && remotePins.bendahara && remotePins.ketua && remotePins.anggota;
+
+        if (hasRemotePins) {
+          pinHashes = {
+            admin: remotePins.admin,
+            bendahara: remotePins.bendahara,
+            ketua: remotePins.ketua,
+            anggota: remotePins.anggota
+          };
+          pinsLoadedFromCloud = true;
+        } else {
+          pinHashes = defaultHashes;
+          pinsLoadedFromCloud = true;
+          pushToGoogleSheets({
+            action: 'INIT_PINS',
+            pins: defaultHashes,
+            time: getNowTimestamp()
+          });
         }
-        if (Array.isArray(result.incomes) && result.incomes.length > 0) {
-          appData.incomes = result.incomes.map(r => ({
-            id: r.ID,
-            date: String(r.Tanggal || '').slice(0, 10),
-            donor: r.Nama_Donatur,
-            amount: Number(r.Nominal) || 0,
-            method: r.Metode_Penerimaan,
-            ref: r.Referensi_Pengirim,
-            note: r.Alamat_Keterangan,
-            status: r.Status_Verifikasi,
-            createdBy: r.Petugas_Input
-          })).reverse();
-        }
-        if (Array.isArray(result.expenses) && result.expenses.length > 0) {
-          appData.expenses = result.expenses.map(r => ({
-            id: r.ID,
-            date: String(r.Tanggal || '').slice(0, 10),
-            category: r.Kategori,
-            title: r.Uraian_Belanja,
-            amount: Number(r.Nominal) || 0,
-            source: r.Sumber_Dana,
-            pic: r.Penanggung_Jawab_Nota,
-            createdBy: r.Petugas_Input
-          })).reverse();
-        }
-        saveData();
+
         renderAll();
-        if (dot) dot.className = 'sync-dot online';
-        if (text) text.textContent = 'Sheet Aktif';
+        updateGasStatusBadge('online');
         if (notify) showToast('Data berhasil disinkronkan dari Google Sheets!');
+        return true;
+      } else {
+        throw new Error(result.message || 'Respons server tidak valid');
       }
     } catch (err) {
       console.warn('Sync GET gagal:', err);
-      if (dot) dot.className = 'sync-dot';
-      if (text) text.textContent = 'Lokal';
-      if (notify) showToast('Gagal menarik data Sheet (cek izin Web App)');
+      if (!pinsLoadedFromCloud) {
+        pinHashes = await buildDefaultPinHashes();
+      }
+      updateGasStatusBadge('error');
+      if (notify) showToast('Gagal menarik data dari Google Sheets');
+      return false;
+    } finally {
+      isSyncing = false;
     }
   }
 
   async function pushToGoogleSheets(payload) {
     const url = getGasUrl();
-    if (!url || !url.startsWith('https://script.google.com/')) return;
+    if (!url || !url.startsWith('https://script.google.com/')) return false;
     try {
       await fetch(url, {
         method: 'POST',
         mode: 'no-cors',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify(payload)
       });
+      return true;
     } catch (err) {
       console.warn('Sync POST gagal:', err);
+      return false;
     }
   }
 
-  function loadData() {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        if (!parsed.carryover) parsed.carryover = { amount: 0, note: '' };
-        if (!parsed.resourceUrls) parsed.resourceUrls = DEFAULT_DATA.resourceUrls;
-        if (!parsed.galleryImages || parsed.galleryImages.length === 0) parsed.galleryImages = INITIAL_GALLERY_IMAGES;
-        return parsed;
-      }
-    } catch (e) {}
-    return JSON.parse(JSON.stringify(DEFAULT_DATA));
-  }
-
   function saveData() {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+    // Tidak menyimpan data transaksi ke localStorage agar tidak terjadi inkonsistensi antar-perangkat
   }
 
   function loadSession() {
@@ -1814,18 +2077,15 @@
     sessionStorage.setItem(SESSION_KEY, JSON.stringify(user));
   }
 
-  // ==================== THEME SWITCHER ====================
+  // ==================== THEME SWITCHER (TANPA LOCALSTORAGE) ====================
   function initTheme() {
-    const savedTheme = localStorage.getItem(THEME_KEY) || 'emerald';
-    applyTheme(savedTheme);
+    applyTheme(currentTheme);
   }
 
   function toggleTheme() {
-    const current = document.documentElement.getAttribute('data-theme') || 'emerald';
-    const next = current === 'emerald' ? 'bronze' : 'emerald';
-    applyTheme(next);
-    localStorage.setItem(THEME_KEY, next);
-    showToast(next === 'emerald' ? 'Tampilan: Royal Emerald & Gold' : 'Tampilan: Warm Parchment & Bronze');
+    currentTheme = currentTheme === 'emerald' ? 'bronze' : 'emerald';
+    applyTheme(currentTheme);
+    showToast(currentTheme === 'emerald' ? 'Tampilan: Royal Emerald & Gold' : 'Tampilan: Warm Parchment & Bronze');
   }
 
   function applyTheme(theme) {
@@ -2059,6 +2319,7 @@
   // ==================== NAVIGATION ====================
   const TAB_TITLES = {
     'donasi-tamu': 'Portal Donasi & Konfirmasi WhatsApp',
+    'undangan-acara': 'Undangan Resmi, Susunan Acara & Video Haul 2027',
     'daftar-donatur': 'Daftar Donatur & Transparansi Kas',
     'aset': 'Galeri Undangan, Gambar & Jadwal Acara',
     'dashboard': 'Dashboard Keuangan Panitia',
@@ -2179,6 +2440,33 @@ Terima kasih.`;
     window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
   }
 
+  function shareUndanganResmiWA() {
+    const msg =
+`Assalamu'alaikum warohmatullahi wabarokatuh
+*UNDANGAN RESMI PERINGATAN HAUL AKBAR 2027*
+• *Haul As Sayyid Umar Baginda Sari Ke - 427*
+• *Haul As Syeikh KH Bahri bin Pandak Tauhid Ke - 29*
+
+🗓 *Hari/Tgl:* Ahad, 02 Sya'ban 1448 H / 10 Januari 2027 M
+⏰ *Waktu:* 07.00 WIB s.d. selesai
+📍 *Tempat:* Halaman Musholla Darul Muttaqien II / KH. Bahri Bin Pandak, Desa Tanjung Atap, Kec. Tanjung Batu, Kab. Ogan Ilir
+
+*RANGKAIAN ACARA:*
+• *07.00–07.30:* Ziarah Bersama (Makam KH. Bahri Bin Pandak Tauhid)
+• *08.00–09.30:* Pembacaan Maulid Simtudduror (Hadro Darul Awwabien)
+• *09.30–Selesai:* Pembukaan, Sambutan, Tilawatil Qur'an, Yaasiin & Tahlil, Sambutan Keluarga & Manaqib Shohibul Haul, Taushiyah, Do'a, Sholat Zhuhur Berjamaah & Jamuan Santap Siang.
+
+🎥 *Tautan Video Haul:* https://youtu.be/U3E1EZWaC0k?si=5ekCOz6NUXhJ-cl9
+
+Mengetahui:
+- Ketua Pelaksana: Muhammad Hasni
+- Kepala Desa Tg Atap: Firmansyah, S.Sos.I
+
+Wassalamu'alaikum warohmatullahi wabarokatuh`;
+
+    window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+  }
+
   // ==================== KAS AWAL & TRANSAKSI PANITIA ====================
   function handleSaveCarryover(e) {
     e.preventDefault();
@@ -2259,9 +2547,9 @@ Terima kasih.`;
     if (!confirm(`Hapus data penerimaan dari "${item.donor}" sebesar ${formatRp(item.amount)}?`)) return;
     appData.incomes = appData.incomes.filter(x => x.id !== id);
     addLog('delete', `Menghapus penerimaan dari ${item.donor} (${formatRp(item.amount)})`);
-    saveData();
+    pushToGoogleSheets({ action: 'DELETE_INCOME', id });
     renderAll();
-    showToast('Data penerimaan dihapus');
+    showToast('Data penerimaan dihapus dari Sheet');
   }
 
   function handleAddExpense(e) {
@@ -2305,9 +2593,9 @@ Terima kasih.`;
     if (!confirm(`Hapus catatan pengeluaran "${item.title}" sebesar ${formatRp(item.amount)}?`)) return;
     appData.expenses = appData.expenses.filter(x => x.id !== id);
     addLog('delete', `Menghapus pengeluaran "${item.title}" (${formatRp(item.amount)})`);
-    saveData();
+    pushToGoogleSheets({ action: 'DELETE_EXPENSE', id });
     renderAll();
-    showToast('Data pengeluaran dihapus');
+    showToast('Data pengeluaran dihapus dari Sheet');
   }
 
   function saveResourceUrl(idx) {
@@ -2824,13 +3112,13 @@ Dilaporkan oleh Bendahara Panitia (Ibu Asmidah). Terima kasih.`;
         const parsed = JSON.parse(evt.target.result);
         if (parsed && Array.isArray(parsed.incomes) && Array.isArray(parsed.expenses)) {
           appData = parsed;
+          const defaults = createEmptyAppData();
           if (!appData.carryover) appData.carryover = { amount: 0, note: '' };
-          if (!appData.resourceUrls) appData.resourceUrls = DEFAULT_DATA.resourceUrls;
+          if (!appData.resourceUrls) appData.resourceUrls = defaults.resourceUrls;
           if (!appData.galleryImages) appData.galleryImages = INITIAL_GALLERY_IMAGES;
-          addLog('verify', 'Memulihkan data sistem dari file backup JSON');
-          saveData();
+          addLog('verify', 'Memuat pratinjau file backup JSON di sesi aktif');
           renderAll();
-          showToast('Data berhasil dipulihkan!');
+          showToast('Data backup dimuat!');
         } else {
           alert('Format file JSON tidak valid.');
         }
@@ -2843,16 +3131,17 @@ Dilaporkan oleh Bendahara Panitia (Ibu Asmidah). Terima kasih.`;
 
   function resetToInitialData() {
     if (currentUser.role !== 'admin') return;
-    if (!confirm('Reset seluruh data transaksi kembali ke data awal?')) return;
-    appData = JSON.parse(JSON.stringify(DEFAULT_DATA));
-    saveData();
+    if (!confirm('Muat ulang seluruh data langsung dari Google Sheets (menghapus state sementara di memori)?')) return;
+    purgeLegacyLocalStorage();
+    appData = createEmptyAppData();
     renderAll();
-    showToast('Data dikembalikan ke pengaturan awal');
+    syncFromGoogleSheets(true);
   }
 
   // ==================== INIT ====================
   window.addEventListener('DOMContentLoaded', async () => {
-    await initPinStore();
+    purgeLegacyLocalStorage();
+    pinHashes = await buildDefaultPinHashes();
     initTheme();
     setTodayDates();
     applyRoleUI();
@@ -2863,7 +3152,7 @@ Dilaporkan oleh Bendahara Panitia (Ibu Asmidah). Terima kasih.`;
     } else {
       switchTab('donasi-tamu');
     }
-    syncFromGoogleSheets(false);
+    await syncFromGoogleSheets(false);
   });
 </script>
 </body>
