@@ -444,6 +444,101 @@
     .print-only { display: block !important; }
   }
   .print-only { display: none; }
+
+  /* ==================== HALAMAN UNDANGAN RESMI, RUNDOWN & VIDEO ==================== */
+  .invitation-card {
+    background: linear-gradient(180deg, var(--bg-card) 0%, var(--accent-gold-soft) 100%);
+    border: 2px solid var(--accent-gold);
+    border-radius: var(--radius-lg);
+    padding: 26px 22px;
+    text-align: center;
+    box-shadow: var(--shadow-md);
+    margin-bottom: 18px;
+  }
+  .invitation-arabic {
+    font-size: 16px;
+    font-weight: 800;
+    font-style: italic;
+    color: var(--primary-dark);
+    margin-bottom: 6px;
+  }
+  .invitation-highlight {
+    background: var(--hero-gradient);
+    color: #FFFFFF;
+    border: 1.5px solid var(--accent-gold-bright);
+    border-radius: 14px;
+    padding: 16px 18px;
+    margin: 16px auto;
+    max-width: 720px;
+  }
+  .invitation-highlight h4 {
+    color: var(--accent-gold-bright);
+    font-size: 16.5px;
+    font-weight: 800;
+    line-height: 1.45;
+  }
+  .invitation-meta-box {
+    background: var(--bg-card);
+    border: 1.5px solid var(--accent-gold);
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin: 14px auto;
+    max-width: 680px;
+    font-size: 13.5px;
+    color: var(--primary-dark);
+  }
+  .invitation-sign-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    max-width: 640px;
+    margin: 20px auto 0;
+    padding-top: 14px;
+    border-top: 1px dashed var(--accent-gold);
+  }
+  .rundown-stage-badge {
+    display: inline-block;
+    background: var(--primary-dark);
+    color: var(--accent-gold-bright);
+    border: 1px solid var(--accent-gold);
+    padding: 5px 14px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    margin-bottom: 10px;
+  }
+  .rundown-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .rundown-step {
+    background: var(--bg-soft);
+    border-left: 4px solid var(--accent-gold);
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--primary-dark);
+  }
+  .video-wrapper {
+    position: relative;
+    width: 100%;
+    padding-bottom: 56.25%;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1.5px solid var(--accent-gold);
+    background: #000;
+    box-shadow: var(--shadow-sm);
+  }
+  .video-wrapper iframe {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    border: 0;
+  }
 </style>
 </head>
 <body>
@@ -510,6 +605,10 @@
       <button class="nav-item active" data-tab="donasi-tamu" data-roles="admin,bendahara,ketua,anggota,tamu" onclick="switchTab('donasi-tamu')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
         Beri Donasi & Konfirmasi
+      </button>
+      <button class="nav-item" data-tab="undangan-acara" data-roles="admin,bendahara,ketua,anggota,tamu" onclick="switchTab('undangan-acara')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        Undangan & Susunan Acara
       </button>
       <button class="nav-item" data-tab="daftar-donatur" data-roles="admin,bendahara,ketua,anggota,tamu" onclick="switchTab('daftar-donatur')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
@@ -590,7 +689,8 @@
           <div style="background:rgba(255,255,255,0.1); border:1px solid var(--accent-gold-bright); padding:12px 16px; border-radius:14px; text-align:right; min-width:200px;">
             <div style="font-size:11px; color:var(--accent-gold-bright); font-weight:700;">Total Dana Sah Terhimpun</div>
             <div style="font-size:20px; font-weight:800; color:#FFF; margin:2px 0;" id="guestPublicTotal">Rp 0</div>
-            <button type="button" class="btn btn-gold btn-sm" style="width:100%; margin-top:4px;" onclick="switchTab('daftar-donatur')">Lihat Daftar Donatur</button>
+            <button type="button" class="btn btn-gold btn-sm" style="width:100%; margin-top:4px;" onclick="switchTab('undangan-acara')">Undangan & Susunan Acara</button>
+            <button type="button" class="btn btn-outline btn-sm" style="width:100%; margin-top:6px;" onclick="switchTab('daftar-donatur')">Lihat Daftar Donatur</button>
           </div>
         </div>
 
@@ -703,6 +803,127 @@
             </div>
 
             <div style="margin-top:12px; background:var(--bg-card); border:1px dashed var(--emerald); border-radius:8px; padding:10px; font-size:12px; color:var(--text-main); white-space:pre-line;" id="waMessagePreview"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB UMUM: UNDANGAN RESMI, SUSUNAN ACARA & VIDEO ==================== -->
+      <section id="tab-undangan-acara" class="tab-section">
+        <div class="invitation-card">
+          <div class="invitation-arabic">Assalamu'alaikum warohmatullahi wabarokatuh</div>
+          <div class="invitation-arabic" style="font-size:15px; color:var(--accent-gold);">Bismillahirrohmanirrohim</div>
+          <p style="max-width:720px; margin:12px auto; font-size:13.5px; color:var(--text-main);">
+            Puja dan puji syukur ke hadirat Allah Azza wa Jalla atas karunia ma'rifat dan mahabbah. Sholawat teriring salam kepada cahaya segala cahaya, rahasia segala rahasia, Junjungan Agung Sayyidina Muhammad SAW, beserta keluarganya yang suci, sahabatnya yang terpilih, serta seluruh pengikutnya hingga hari kemudian. <em>Amma ba'du.</em>
+          </p>
+          <p style="font-size:13.5px; font-weight:600; color:var(--text-muted);">Sehubungan dengan akan diadakannya acara:</p>
+
+          <div class="invitation-highlight">
+            <h4>Haul As Sayyid Umar Baginda Sari Ke - 427<br>dan<br>Haul As Syeikh KH Bahri bin Pandak Tauhid Ke - 29</h4>
+          </div>
+
+          <p style="max-width:680px; margin:10px auto; font-size:13.5px;">
+            Maka kami mengundang Bapak/Ibu/Saudara/i kaum muslimin untuk dapat hadir pada acara tersebut yang insyaallah akan dilaksanakan pada:
+          </p>
+
+          <div class="invitation-meta-box">
+            <div><strong>Hari / Tanggal:</strong> Ahad, 02 Sya'ban 1448 H / 10 Januari 2027 M</div>
+            <div style="margin-top:4px;"><strong>Waktu:</strong> 07.00 WIB s.d. selesai</div>
+            <div style="margin-top:4px;"><strong>Tempat:</strong> Halaman Musholla Darul Muttaqien II / KH. Bahri Bin Pandak, Desa Tanjung Atap, Kec. Tanjung Batu, Kab. Ogan Ilir</div>
+          </div>
+
+          <p style="max-width:680px; margin:12px auto; font-size:13.5px;">
+            Demikianlah undangan ini kami sampaikan, semoga kita semua mendapatkan taufiq dan hidayah dari Allah SWT untuk menghadiri acara tersebut. <em>Aamiin ya Robbal 'Aalamin.</em>
+          </p>
+          <div class="invitation-arabic" style="margin-top:10px;">Wassalamu'alaikum warohmatullahi wabarokatuh</div>
+
+          <div style="font-size:12.5px; font-weight:700; color:var(--text-muted); margin-top:14px;">Mengetahui,</div>
+          <div class="invitation-sign-grid">
+            <div>
+              <div style="font-size:12px; color:var(--text-muted);">Ketua Pelaksana,</div>
+              <div style="height:46px;"></div>
+              <div style="font-weight:800; color:var(--primary-dark); text-decoration:underline;">Muhammad Hasni</div>
+            </div>
+            <div>
+              <div style="font-size:12px; color:var(--text-muted);">Kepala Desa Tg Atap,</div>
+              <div style="height:46px;"></div>
+              <div style="font-weight:800; color:var(--primary-dark); text-decoration:underline;">Firmansyah, S.Sos.I</div>
+            </div>
+          </div>
+
+          <div style="margin-top:18px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+            <button type="button" class="btn btn-wa btn-sm" onclick="shareUndanganResmiWA()">Bagikan Undangan ke WhatsApp</button>
+            <button type="button" class="btn btn-gold btn-sm" onclick="switchTab('donasi-tamu')">Salurkan Infaq / Donasi</button>
+          </div>
+        </div>
+
+        <!-- SUSUNAN ACARA PERINGATAN HAUL -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Susunan Acara Peringatan Haul Akbar (Ahad, 10 Januari 2027)</div>
+          </div>
+
+          <div style="margin-bottom:20px;">
+            <span class="rundown-stage-badge">RANGKAIAN PERTAMA</span>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th style="width:140px;">Waktu</th>
+                    <th>Acara</th>
+                    <th>Tempat</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>07.00 – 07.30</strong></td>
+                    <td><strong>Ziarah Bersama</strong></td>
+                    <td>Makam KH. Bahri Bin Pandak Tauhid</td>
+                  </tr>
+                  <tr>
+                    <td><strong>08.00 – 09.30</strong></td>
+                    <td><strong>Pembacaan Maulid Simtudduror</strong> diiringi Hadro Darul Awwabien</td>
+                    <td>Tempat Utama Peringatan Haul, Halaman Musholla KH. Bahri Bin Pandak</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div>
+            <span class="rundown-stage-badge">RANGKAIAN KEDUA</span>
+            <p style="font-size:13px; font-weight:700; color:var(--primary-dark); margin-bottom:6px;">
+              Dimulai pukul 09.30 WIB s.d. selesai • Bertempat di Halaman Musholla KH. Bahri Bin Pandak Tauhid
+            </p>
+            <div class="rundown-list">
+              <div class="rundown-step">01. Pembukaan</div>
+              <div class="rundown-step">02. Sambutan</div>
+              <div class="rundown-step">03. Tilawatil Qur'an</div>
+              <div class="rundown-step">04. Pembacaan Yaasiin dan Tahlil</div>
+              <div class="rundown-step">05. Sambutan dari Keluarga dan Pembacaan Manaqib Shohibul Haul</div>
+              <div class="rundown-step">06. Taushiyah</div>
+              <div class="rundown-step">07. Do'a</div>
+              <div class="rundown-step">08. Sholat Zhuhur berjamaah</div>
+              <div class="rundown-step">09. Jamuan santap siang</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- VIDEO DOKUMENTASI & PROFIL HAUL -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Video Dokumentasi & Informasi Haul Akbar</div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <a href="https://youtu.be/U3E1EZWaC0k?si=5ekCOz6NUXhJ-cl9" target="_blank" rel="noopener" class="btn btn-crimson btn-sm">Buka di YouTube</a>
+              <button type="button" class="btn btn-outline btn-sm" onclick="copyText('https://youtu.be/U3E1EZWaC0k?si=5ekCOz6NUXhJ-cl9', 'Tautan Video YouTube')">Salin Link Video</button>
+            </div>
+          </div>
+          <div class="video-wrapper">
+            <iframe
+              src="https://www.youtube.com/embed/U3E1EZWaC0k"
+              title="Video Dokumentasi Haul Akbar 2027"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen>
+            </iframe>
           </div>
         </div>
       </section>
@@ -1300,6 +1521,10 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
       <span>Donasi</span>
     </button>
+    <button class="bnav-btn" data-tab="undangan-acara" data-roles="admin,bendahara,ketua,anggota,tamu" onclick="switchTab('undangan-acara')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      <span>Undangan</span>
+    </button>
     <button class="bnav-btn" data-tab="daftar-donatur" data-roles="admin,bendahara,ketua,anggota,tamu" onclick="switchTab('daftar-donatur')">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
       <span>Donatur</span>
@@ -1452,10 +1677,10 @@
         },
         {
           id: 'URL-02',
-          category: 'JADWAL & RUNDOWN',
-          title: 'Susunan Acara & Jadwal Pelaksanaan Haul',
-          desc: 'Rincian jadwal pembukaan, pembacaan Yasin & Tahlil, manaqib, hingga mauidhoh hasanah.',
-          url: 'https://darulmuttaqien.my.id/susunan-acara-haul-2027'
+          category: 'VIDEO HAUL AKBAR',
+          title: 'Video Dokumentasi & Profil Peringatan Haul Akbar',
+          desc: 'Tayangan resmi dokumentasi dan informasi Haul As Sayyid Umar Baginda Sari & As Syeikh KH. Bahri bin Pandak Tauhid.',
+          url: 'https://youtu.be/U3E1EZWaC0k?si=5ekCOz6NUXhJ-cl9'
         },
         {
           id: 'URL-03',
@@ -2094,6 +2319,7 @@
   // ==================== NAVIGATION ====================
   const TAB_TITLES = {
     'donasi-tamu': 'Portal Donasi & Konfirmasi WhatsApp',
+    'undangan-acara': 'Undangan Resmi, Susunan Acara & Video Haul 2027',
     'daftar-donatur': 'Daftar Donatur & Transparansi Kas',
     'aset': 'Galeri Undangan, Gambar & Jadwal Acara',
     'dashboard': 'Dashboard Keuangan Panitia',
@@ -2210,6 +2436,33 @@ Bagi jamaah yang ingin berpartisipasi menyalurkan infaq/shodaqoh dapat melalui:
 
 *Total Dana Terhimpun Saat Ini:* ${formatRp(carryover + verifiedIncome)}
 Terima kasih.`;
+
+    window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+  }
+
+  function shareUndanganResmiWA() {
+    const msg =
+`Assalamu'alaikum warohmatullahi wabarokatuh
+*UNDANGAN RESMI PERINGATAN HAUL AKBAR 2027*
+• *Haul As Sayyid Umar Baginda Sari Ke - 427*
+• *Haul As Syeikh KH Bahri bin Pandak Tauhid Ke - 29*
+
+🗓 *Hari/Tgl:* Ahad, 02 Sya'ban 1448 H / 10 Januari 2027 M
+⏰ *Waktu:* 07.00 WIB s.d. selesai
+📍 *Tempat:* Halaman Musholla Darul Muttaqien II / KH. Bahri Bin Pandak, Desa Tanjung Atap, Kec. Tanjung Batu, Kab. Ogan Ilir
+
+*RANGKAIAN ACARA:*
+• *07.00–07.30:* Ziarah Bersama (Makam KH. Bahri Bin Pandak Tauhid)
+• *08.00–09.30:* Pembacaan Maulid Simtudduror (Hadro Darul Awwabien)
+• *09.30–Selesai:* Pembukaan, Sambutan, Tilawatil Qur'an, Yaasiin & Tahlil, Sambutan Keluarga & Manaqib Shohibul Haul, Taushiyah, Do'a, Sholat Zhuhur Berjamaah & Jamuan Santap Siang.
+
+🎥 *Tautan Video Haul:* https://youtu.be/U3E1EZWaC0k?si=5ekCOz6NUXhJ-cl9
+
+Mengetahui:
+- Ketua Pelaksana: Muhammad Hasni
+- Kepala Desa Tg Atap: Firmansyah, S.Sos.I
+
+Wassalamu'alaikum warohmatullahi wabarokatuh`;
 
     window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
   }
