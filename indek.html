@@ -2002,6 +2002,22 @@
             })).reverse()
           : [];
 
+        // 4b. Resource URLs dari Sheet (jika tersedia, gabungkan/timpa per ID)
+        if (Array.isArray(result.resourceUrls) && result.resourceUrls.length > 0) {
+          const defaultUrls = createEmptyAppData().resourceUrls;
+          const mappedRemote = result.resourceUrls.map((r, i) => ({
+            id: String(r.ID || `URL-0${i + 1}`),
+            category: String(r.Category || defaultUrls[i]?.category || 'TAUTAN RESMI'),
+            title: String(r.Title || defaultUrls[i]?.title || ''),
+            desc: String(r.Description || r.Desc || defaultUrls[i]?.desc || ''),
+            url: String(r.URL || r.Url || defaultUrls[i]?.url || '')
+          }));
+          const byId = {};
+          defaultUrls.forEach(item => { byId[item.id] = item; });
+          mappedRemote.forEach(item => { if (item.id) byId[item.id] = item; });
+          appData.resourceUrls = Object.values(byId);
+        }
+
         // 5. PIN Hashes dari Sheet (atau inisialisasi ke Sheet bila sheet pins masih kosong)
         const defaultHashes = await buildDefaultPinHashes();
         const remotePins = result.pins || {};
@@ -2605,14 +2621,28 @@ Wassalamu'alaikum warohmatullahi wabarokatuh`;
     const linkVal = document.getElementById(`urlLink_${idx}`).value.trim();
     if (!titleVal || !linkVal) return;
 
-    appData.resourceUrls[idx].title = titleVal;
-    appData.resourceUrls[idx].desc = descVal;
-    appData.resourceUrls[idx].url = linkVal;
+    const currentItem = appData.resourceUrls[idx];
+    currentItem.title = titleVal;
+    currentItem.desc = descVal;
+    currentItem.url = linkVal;
 
+    const nowTs = getNowTimestamp();
     addLog('verify', `Memperbarui tautan URL "${titleVal}"`);
     saveData();
+    pushToGoogleSheets({
+      action: 'UPDATE_URL',
+      data: {
+        id: currentItem.id,
+        category: currentItem.category,
+        title: titleVal,
+        desc: descVal,
+        url: linkVal
+      },
+      time: nowTs,
+      updatedBy: currentUser.name
+    });
     renderAll();
-    showToast('Tautan URL berhasil diperbarui!');
+    showToast('Tautan URL diperbarui & disimpan ke Sheet!');
   }
 
   // ==================== CALCULATIONS & RENDERERS ====================
@@ -2771,15 +2801,20 @@ Wassalamu'alaikum warohmatullahi wabarokatuh`;
     }
 
     if (editor) {
+      const escAttr = s => String(s || '')
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
       editor.innerHTML = urls.map((item, idx) => `
         <div style="padding:12px; border:1px solid var(--border-color); border-radius:10px; background:var(--bg-main);">
-          <div style="font-size:11px; font-weight:800; color:var(--accent-gold); margin-bottom:6px;">${item.category}</div>
+          <div style="font-size:11px; font-weight:800; color:var(--accent-gold); margin-bottom:6px;">${item.category} (${item.id})</div>
           <div class="form-grid" style="margin-bottom:8px;">
-            <input type="text" id="urlTitle_${idx}" value="${item.title}" placeholder="Judul Tautan">
-            <input type="url" id="urlLink_${idx}" value="${item.url}" placeholder="https://...">
-            <input type="text" id="urlDesc_${idx}" value="${item.desc}" placeholder="Deskripsi singkat" class="full">
+            <input type="text" id="urlTitle_${idx}" value="${escAttr(item.title)}" placeholder="Judul Tautan">
+            <input type="url" id="urlLink_${idx}" value="${escAttr(item.url)}" placeholder="https://...">
+            <input type="text" id="urlDesc_${idx}" value="${escAttr(item.desc)}" placeholder="Deskripsi singkat" class="full">
           </div>
-          <button type="button" class="btn btn-emerald btn-sm" onclick="saveResourceUrl(${idx})">Simpan Perubahan URL</button>
+          <button type="button" class="btn btn-emerald btn-sm" onclick="saveResourceUrl(${idx})">Simpan Perubahan URL ke Sheet</button>
         </div>
       `).join('');
     }
